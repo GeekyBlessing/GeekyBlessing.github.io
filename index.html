@@ -4,958 +4,734 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>Opeyemi Toriola — Cloud Security Engineer</title>
-<meta name="description" content="Cloud Security Engineer specialising in AWS security, detection engineering, and security automation. I simulate attacker techniques to strengthen cloud defenses.">
+<meta name="description" content="Cloud Security Engineer and DevOps Engineer specialising in AWS security, detection engineering, and infrastructure automation.">
+<meta name="keywords" content="Cloud Security Engineer, AWS, DevOps, Detection Engineering, SOAR, CSPM, Terraform, Python, Nigeria, Remote">
+<meta name="author" content="Opeyemi Toriola">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://toriolaopeyemi.com">
+<meta property="og:title" content="Opeyemi Toriola — Cloud Security Engineer">
+<meta property="og:description" content="Cloud Security Engineer building production-grade AWS security platforms, SOAR systems, and detection pipelines.">
+<meta property="og:image" content="https://toriolaopeyemi.com/profile.jpg">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="canonical" href="https://toriolaopeyemi.com">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500;700&family=Syne:wght@400;600;700;800&family=Inter:wght@400;500&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@300;400;500;600&family=DM+Mono:wght@400;500&family=Clash+Display:wght@500;600;700&display=swap" rel="stylesheet">
 <style>
-*,*::before,*::after{box-sizing:border-box;margin:0;padding:0;}
+*, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
 
 :root {
-  --bg:       #080c10;
-  --bg2:      #0e1318;
-  --bg3:      #151b22;
-  --bg4:      #1c2430;
-  --border:   #1e2733;
-  --border2:  #2a3645;
-  --text:     #eaf0f7;
-  --text2:    #b8c5d4;
-  --dim:      #5c7080;
-  --green:    #00e5a0;
-  --green-dk: #00a371;
-  --red:      #ff4d6d;
-  --amber:    #f4a300;
-  --cyan:     #38bdf8;
-  --purple:   #a78bfa;
+  --bg:      #060910;
+  --bg2:     #0c1018;
+  --bg3:     #111720;
+  --bg4:     #18202c;
+  --border:  #1a2235;
+  --border2: #243044;
+  --text:    #e8eef5;
+  --text2:   #a8b8cc;
+  --dim:     #4a5c72;
+  --cyan:    #22d3ee;
+  --cyan2:   #06b6d4;
+  --green:   #34d399;
+  --green2:  #10b981;
+  --grad:    linear-gradient(135deg, #22d3ee, #34d399);
 }
 
 html { scroll-behavior: smooth; }
+
 body {
   background: var(--bg);
   color: var(--text);
-  font-family: 'Inter', sans-serif;
+  font-family: 'DM Sans', sans-serif;
   font-size: 15px;
-  line-height: 1.65;
+  line-height: 1.7;
   overflow-x: hidden;
 }
 
-/* ── SCANLINE TEXTURE ── */
-body::before {
-  content: '';
-  position: fixed; inset: 0; z-index: 0;
-  background-image: repeating-linear-gradient(
-    0deg,
-    transparent,
-    transparent 2px,
-    rgba(0,229,160,0.012) 2px,
-    rgba(0,229,160,0.012) 4px
-  );
-  pointer-events: none;
-}
-
-* { position: relative; z-index: 1; }
-
+/* scrollbar */
 ::-webkit-scrollbar { width: 4px; }
 ::-webkit-scrollbar-track { background: var(--bg); }
 ::-webkit-scrollbar-thumb { background: var(--border2); border-radius: 2px; }
 
+/* selection */
+::selection { background: rgba(34,211,238,0.2); color: var(--cyan); }
+
+/* focus */
+:focus-visible { outline: 2px solid var(--cyan); outline-offset: 3px; border-radius: 3px; }
+
+/* ── NOISE OVERLAY ── */
+body::after {
+  content: '';
+  position: fixed; inset: 0; z-index: 0;
+  background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 256 256' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='noise'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23noise)' opacity='0.04'/%3E%3C/svg%3E");
+  pointer-events: none; opacity: 0.4;
+}
+
+/* ── GLOW ORBS ── */
+.orb {
+  position: fixed; border-radius: 50%;
+  filter: blur(120px); pointer-events: none; z-index: 0;
+}
+.orb-1 {
+  width: 500px; height: 500px;
+  background: radial-gradient(circle, rgba(34,211,238,0.12) 0%, transparent 70%);
+  top: -100px; left: -100px;
+}
+.orb-2 {
+  width: 400px; height: 400px;
+  background: radial-gradient(circle, rgba(52,211,153,0.1) 0%, transparent 70%);
+  bottom: 10%; right: -80px;
+}
+
+* { position: relative; z-index: 1; }
+
 /* ── NAV ── */
 nav {
-  position: sticky; top: 0; z-index: 200;
+  position: fixed; top: 0; left: 0; right: 0; z-index: 100;
   display: flex; align-items: center; justify-content: space-between;
-  padding: 0 40px; height: 60px;
-  background: rgba(8,12,16,0.94);
-  backdrop-filter: blur(16px);
+  padding: 0 48px; height: 64px;
+  background: rgba(6,9,16,0.8);
+  backdrop-filter: blur(20px);
   border-bottom: 1px solid var(--border);
+  transition: background 0.3s;
 }
 .nav-logo {
-  font-family: 'JetBrains Mono', monospace;
-  font-weight: 700; font-size: 14px;
-  color: var(--green); text-decoration: none;
-  letter-spacing: 0.04em;
+  font-family: 'DM Mono', monospace;
+  font-size: 14px; font-weight: 500;
+  text-decoration: none;
+  background: var(--grad);
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  background-clip: text;
+  letter-spacing: 0.02em;
 }
-.nav-logo .slash { color: var(--dim); }
-.nav-links { display: flex; gap: 32px; list-style: none; }
+.nav-links { display: flex; gap: 36px; list-style: none; }
 .nav-links a {
-  font-family: 'JetBrains Mono', monospace;
-  font-size: 12px; color: var(--dim);
-  text-decoration: none; letter-spacing: 0.06em;
+  font-size: 13px; color: var(--dim);
+  text-decoration: none; letter-spacing: 0.03em;
   transition: color 0.2s;
 }
-.nav-links a:hover { color: var(--green); }
-.nav-hire {
-  font-family: 'JetBrains Mono', monospace;
-  font-size: 12px; font-weight: 700;
-  color: var(--bg); background: var(--green);
-  border: none; padding: 8px 18px; border-radius: 4px;
-  cursor: pointer; text-decoration: none;
-  letter-spacing: 0.04em;
-  transition: opacity 0.15s;
+.nav-links a:hover { color: var(--text); }
+.nav-cta {
+  font-size: 13px; font-weight: 500;
+  color: var(--bg); text-decoration: none;
+  background: var(--grad);
+  padding: 8px 20px; border-radius: 6px;
+  transition: opacity 0.2s, transform 0.2s;
+  display: inline-block;
 }
-.nav-hire:hover { opacity: 0.88; }
+.nav-cta:hover { opacity: 0.88; transform: translateY(-1px); }
 
 /* ── HERO ── */
 .hero {
-  min-height: 92vh;
-  display: flex; flex-direction: column; justify-content: center;
-  padding: 80px 40px 80px;
-  border-bottom: 1px solid var(--border);
-  max-width: 1080px;
+  min-height: 100vh;
+  display: flex; flex-direction: column;
+  align-items: center; justify-content: center;
+  text-align: center;
+  padding: 120px 24px 80px;
 }
-
-.hero-eyebrow {
-  display: flex; align-items: center; gap: 10px;
-  margin-bottom: 28px;
+.hero-tag {
+  display: inline-flex; align-items: center; gap: 8px;
+  font-family: 'DM Mono', monospace;
+  font-size: 11px; letter-spacing: 0.12em;
+  color: var(--cyan); text-transform: uppercase;
+  border: 1px solid rgba(34,211,238,0.25);
+  background: rgba(34,211,238,0.06);
+  padding: 5px 14px; border-radius: 20px;
+  margin-bottom: 32px;
 }
-.hero-eyebrow-line {
-  width: 40px; height: 1px; background: var(--green);
+.hero-dot {
+  width: 6px; height: 6px; border-radius: 50%;
+  background: var(--cyan);
+  animation: blink 2s ease-in-out infinite;
 }
-.hero-eyebrow-text {
-  font-family: 'JetBrains Mono', monospace;
-  font-size: 11px; color: var(--green);
-  letter-spacing: 0.12em; text-transform: uppercase;
-}
+@keyframes blink { 0%,100%{opacity:1} 50%{opacity:0.3} }
 
 .hero h1 {
-  font-family: 'Syne', sans-serif;
-  font-size: clamp(44px, 7vw, 80px);
-  font-weight: 800; line-height: 1.0;
+  font-family: 'DM Sans', sans-serif;
+  font-size: clamp(48px, 8vw, 88px);
+  font-weight: 600; line-height: 1.05;
   letter-spacing: -0.03em;
   color: var(--text);
-  margin-bottom: 12px;
+  margin-bottom: 8px;
 }
-.hero h1 .name-accent { color: var(--green); }
-
-.hero-tagline {
-  font-family: 'Syne', sans-serif;
-  font-size: clamp(18px, 3vw, 28px);
-  font-weight: 600; color: var(--text2);
-  margin-bottom: 28px;
-  line-height: 1.3;
+.hero h1 .grad-text {
+  background: var(--grad);
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  background-clip: text;
 }
-.hero-tagline .red { color: var(--red); }
-.hero-tagline .then { color: var(--dim); font-weight: 400; font-size: 0.75em; }
 
-.hero-bio {
-  max-width: 560px; color: var(--dim);
-  font-size: 15px; line-height: 1.8;
-  margin-bottom: 40px;
-  border-left: 2px solid var(--border2);
-  padding-left: 20px;
-}
-.hero-bio strong { color: var(--text2); font-weight: 500; }
-
-.hero-btns { display: flex; gap: 14px; flex-wrap: wrap; margin-bottom: 60px; }
-.btn-primary {
-  background: var(--green); color: var(--bg);
-  border: none; padding: 12px 28px;
-  border-radius: 4px; font-size: 13px; font-weight: 700;
-  font-family: 'JetBrains Mono', monospace;
-  cursor: pointer; text-decoration: none;
+.hero-role {
+  font-family: 'DM Mono', monospace;
+  font-size: clamp(13px, 2vw, 16px);
+  color: var(--dim); margin-bottom: 28px;
   letter-spacing: 0.04em;
-  transition: opacity 0.15s;
 }
-.btn-primary:hover { opacity: 0.88; }
-.btn-ghost {
+
+.hero-desc {
+  max-width: 520px; color: var(--text2);
+  font-size: 16px; line-height: 1.75;
+  margin: 0 auto 40px;
+}
+
+.hero-btns {
+  display: flex; gap: 14px; flex-wrap: wrap;
+  justify-content: center; margin-bottom: 56px;
+}
+.btn-grad {
+  background: var(--grad); color: var(--bg);
+  font-weight: 600; font-size: 14px;
+  padding: 12px 28px; border-radius: 8px;
+  border: none; cursor: pointer;
+  text-decoration: none; display: inline-block;
+  transition: opacity 0.2s, transform 0.2s;
+  letter-spacing: 0.01em;
+}
+.btn-grad:hover { opacity: 0.88; transform: translateY(-2px); }
+.btn-outline {
   background: transparent;
-  border: 1px solid var(--border2); color: var(--text2);
-  padding: 12px 28px; border-radius: 4px;
-  font-size: 13px; font-family: 'JetBrains Mono', monospace;
+  border: 1px solid var(--border2);
+  color: var(--text2); font-size: 14px;
+  padding: 12px 28px; border-radius: 8px;
   cursor: pointer; text-decoration: none;
-  letter-spacing: 0.04em;
-  transition: border-color 0.15s, color 0.15s;
+  display: inline-block;
+  transition: border-color 0.2s, color 0.2s, transform 0.2s;
 }
-.btn-ghost:hover { border-color: var(--green); color: var(--green); }
+.btn-outline:hover {
+  border-color: var(--cyan); color: var(--cyan);
+  transform: translateY(-2px);
+}
 
-/* IMPACT NUMBERS */
-.impact-row {
-  display: grid;
-  grid-template-columns: repeat(auto-fit, minmax(140px, 1fr));
-  gap: 0;
-  border: 1px solid var(--border);
-  border-radius: 6px;
-  overflow: hidden;
-  max-width: 680px;
+.hero-socials {
+  display: flex; gap: 20px; justify-content: center;
 }
-.impact-cell {
-  padding: 20px 24px;
-  border-right: 1px solid var(--border);
-  background: var(--bg2);
+.hero-social {
+  display: flex; align-items: center; gap: 6px;
+  font-size: 13px; color: var(--dim);
+  text-decoration: none;
+  transition: color 0.2s;
 }
-.impact-cell:last-child { border-right: none; }
-.impact-n {
-  font-family: 'Syne', sans-serif;
-  font-size: 30px; font-weight: 800;
-  color: var(--green); line-height: 1;
-  margin-bottom: 4px;
+.hero-social:hover { color: var(--cyan); }
+.hero-social svg { width: 16px; height: 16px; }
+
+/* scroll indicator */
+.scroll-indicator {
+  position: absolute; bottom: 32px; left: 50%;
+  transform: translateX(-50%);
+  display: flex; flex-direction: column;
+  align-items: center; gap: 6px;
+  font-family: 'DM Mono', monospace;
+  font-size: 10px; color: var(--dim);
+  letter-spacing: 0.1em; text-transform: uppercase;
+  animation: float 2s ease-in-out infinite;
 }
-.impact-l { font-size: 11px; color: var(--dim); line-height: 1.4; }
+@keyframes float { 0%,100%{transform:translateX(-50%) translateY(0)} 50%{transform:translateX(-50%) translateY(-6px)} }
+.scroll-line {
+  width: 1px; height: 40px;
+  background: linear-gradient(to bottom, var(--cyan), transparent);
+}
 
 /* ── SECTION ── */
-.section { padding: 80px 40px; border-bottom: 1px solid var(--border); }
-.section-inner { max-width: 1080px; }
-.section-header { display: flex; align-items: baseline; gap: 16px; margin-bottom: 48px; }
-.section-num {
-  font-family: 'JetBrains Mono', monospace;
-  font-size: 12px; color: var(--green);
-  letter-spacing: 0.08em;
+.section { padding: 96px 48px; border-top: 1px solid var(--border); }
+.section-inner { max-width: 1060px; margin: 0 auto; }
+.section-eyebrow {
+  font-family: 'DM Mono', monospace;
+  font-size: 11px; letter-spacing: 0.14em;
+  text-transform: uppercase; color: var(--cyan);
+  margin-bottom: 12px;
 }
-.section-title {
-  font-family: 'Syne', sans-serif;
-  font-size: 28px; font-weight: 700;
-  letter-spacing: -0.02em;
+.section-heading {
+  font-family: 'DM Sans', sans-serif;
+  font-size: clamp(28px, 4vw, 40px);
+  font-weight: 600; letter-spacing: -0.02em;
+  color: var(--text); margin-bottom: 16px;
 }
-.section-line {
-  flex: 1; height: 1px;
-  background: var(--border);
-  max-width: 200px;
+.section-sub {
+  color: var(--text2); font-size: 15px;
+  max-width: 520px; line-height: 1.75;
+  margin-bottom: 56px;
 }
 
-/* ── ABOUT (offensive bio) ── */
-.about-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 48px; align-items: start; }
-.about-block { }
-.about-label {
-  font-family: 'JetBrains Mono', monospace;
-  font-size: 10px; color: var(--green);
-  letter-spacing: 0.12em; text-transform: uppercase;
-  margin-bottom: 16px;
-  display: flex; align-items: center; gap: 8px;
-}
-.about-label::after { content: ''; flex: 1; height: 1px; background: var(--border); max-width: 60px; }
-.about-text p { color: var(--dim); font-size: 14px; line-height: 1.85; margin-bottom: 16px; }
-.about-text p strong { color: var(--text2); font-weight: 500; }
-.about-text p .accent { color: var(--green); font-weight: 500; }
-.about-text p .red { color: var(--red); font-weight: 500; }
-
-.threat-card {
-  background: var(--bg2);
-  border: 1px solid var(--border);
-  border-left: 3px solid var(--red);
-  border-radius: 6px;
-  padding: 20px 22px;
-  margin-bottom: 16px;
-}
-.threat-card-title {
-  font-family: 'JetBrains Mono', monospace;
-  font-size: 11px; color: var(--red);
-  letter-spacing: 0.08em; margin-bottom: 12px;
-}
-.threat-item {
-  display: flex; align-items: flex-start; gap: 10px;
-  margin-bottom: 8px; font-size: 13px; color: var(--text2);
-}
-.threat-item:last-child { margin-bottom: 0; }
-.threat-dot { color: var(--red); margin-top: 2px; flex-shrink: 0; font-size: 10px; }
-
-.defense-card {
-  background: var(--bg2);
-  border: 1px solid var(--border);
-  border-left: 3px solid var(--green);
-  border-radius: 6px;
-  padding: 20px 22px;
-}
-.defense-card-title {
-  font-family: 'JetBrains Mono', monospace;
-  font-size: 11px; color: var(--green);
-  letter-spacing: 0.08em; margin-bottom: 12px;
-}
-.defense-item {
-  display: flex; align-items: flex-start; gap: 10px;
-  margin-bottom: 8px; font-size: 13px; color: var(--text2);
-}
-.defense-item:last-child { margin-bottom: 0; }
-.defense-dot { color: var(--green); margin-top: 2px; flex-shrink: 0; font-size: 10px; }
-
-/* ── PROJECTS ── */
-.proj-grid {
+/* ── ABOUT ── */
+.about-grid {
   display: grid;
-  grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
-  gap: 16px;
+  grid-template-columns: 1fr 340px;
+  gap: 64px; align-items: start;
 }
-.proj-card {
-  background: var(--bg2);
-  border: 1px solid var(--border);
-  border-radius: 8px;
-  padding: 24px;
-  display: flex; flex-direction: column;
-  transition: border-color 0.2s, transform 0.15s;
-  text-decoration: none; color: inherit;
+.about-photo-wrap { position: relative; }
+.about-photo {
+  width: 100%; border-radius: 16px;
+  object-fit: cover; object-position: top;
+  aspect-ratio: 3/4;
+  border: 1px solid var(--border2);
+  display: block;
 }
-.proj-card:hover { border-color: var(--green); transform: translateY(-3px); }
-.proj-card-head {
-  display: flex; align-items: flex-start;
-  justify-content: space-between;
-  margin-bottom: 16px;
+.about-photo-glow {
+  position: absolute; inset: -1px;
+  border-radius: 17px;
+  background: var(--grad);
+  opacity: 0.15; z-index: -1;
+  filter: blur(20px);
 }
-.proj-type {
-  font-family: 'JetBrains Mono', monospace;
-  font-size: 10px; padding: 3px 10px;
-  border-radius: 20px; letter-spacing: 0.06em;
-  font-weight: 700;
+.about-text p {
+  color: var(--text2); font-size: 15px;
+  line-height: 1.85; margin-bottom: 20px;
 }
-.type-cspm { background: rgba(0,229,160,0.1); color: var(--green); border: 1px solid rgba(0,229,160,0.25); }
-.type-soar { background: rgba(56,189,248,0.1); color: var(--cyan); border: 1px solid rgba(56,189,248,0.25); }
-.type-attack { background: rgba(255,77,109,0.1); color: var(--red); border: 1px solid rgba(255,77,109,0.25); }
-.type-pipeline { background: rgba(167,139,250,0.1); color: var(--purple); border: 1px solid rgba(167,139,250,0.25); }
-
-.proj-gh {
-  font-family: 'JetBrains Mono', monospace;
-  font-size: 11px; color: var(--dim);
-  border: 1px solid var(--border2); border-radius: 4px;
-  padding: 3px 10px; text-decoration: none;
-  transition: color 0.15s, border-color 0.15s;
+.about-text p strong { color: var(--text); font-weight: 500; }
+.about-chips {
+  display: flex; flex-wrap: wrap; gap: 8px;
+  margin-top: 32px;
 }
-.proj-gh:hover { color: var(--green); border-color: var(--green); }
-
-.proj-name {
-  font-family: 'Syne', sans-serif;
-  font-size: 18px; font-weight: 700;
-  margin-bottom: 8px; color: var(--text);
-  letter-spacing: -0.01em;
-}
-.proj-desc {
-  font-size: 13px; color: var(--dim);
-  line-height: 1.7; flex: 1; margin-bottom: 16px;
-}
-
-.proj-proof {
-  font-family: 'JetBrains Mono', monospace;
-  font-size: 11px; line-height: 1.6;
-  padding: 10px 12px; border-radius: 4px;
-  margin-bottom: 16px;
-}
-.proof-green { background: rgba(0,229,160,0.06); color: var(--green); border: 1px solid rgba(0,229,160,0.18); }
-.proof-red   { background: rgba(255,77,109,0.06); color: var(--red);   border: 1px solid rgba(255,77,109,0.18); }
-.proof-cyan  { background: rgba(56,189,248,0.06); color: var(--cyan);  border: 1px solid rgba(56,189,248,0.18); }
-.proof-purple{ background: rgba(167,139,250,0.06); color: var(--purple);border: 1px solid rgba(167,139,250,0.18); }
-
-.proj-tags { display: flex; flex-wrap: wrap; gap: 6px; margin-top: auto; }
-.tag {
-  font-family: 'JetBrains Mono', monospace;
-  font-size: 10px; padding: 3px 8px;
-  border-radius: 3px;
-  background: var(--bg3); color: var(--dim);
-  border: 1px solid var(--border);
+.chip {
+  font-family: 'DM Mono', monospace;
+  font-size: 11px; padding: 4px 12px;
+  border-radius: 20px;
+  background: var(--bg3); color: var(--text2);
+  border: 1px solid var(--border2);
+  letter-spacing: 0.04em;
 }
 
 /* ── SKILLS ── */
-.skills-cols { display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 14px; }
-.skill-group {
+.skills-accordion { display: flex; flex-direction: column; gap: 2px; }
+.skill-cat {
   background: var(--bg2);
   border: 1px solid var(--border);
-  border-radius: 8px; padding: 20px;
+  border-radius: 10px;
+  overflow: hidden;
+  transition: border-color 0.2s;
 }
-.sg-title {
-  font-family: 'JetBrains Mono', monospace;
-  font-size: 10px; letter-spacing: 0.1em;
-  text-transform: uppercase; margin-bottom: 16px;
+.skill-cat:hover { border-color: var(--border2); }
+.skill-cat-header {
+  display: flex; align-items: center; justify-content: space-between;
+  padding: 20px 24px; cursor: pointer;
+  user-select: none;
 }
-.sg-green { color: var(--green); }
-.sg-red   { color: var(--red); }
-.sg-cyan  { color: var(--cyan); }
-.sg-purple{ color: var(--purple); }
-.sg-amber { color: var(--amber); }
+.skill-cat-left {
+  display: flex; align-items: center; gap: 14px;
+}
+.skill-cat-icon {
+  width: 36px; height: 36px; border-radius: 8px;
+  display: flex; align-items: center; justify-content: center;
+  font-size: 18px; flex-shrink: 0;
+}
+.skill-cat-name {
+  font-size: 15px; font-weight: 500; color: var(--text);
+}
+.skill-cat-count {
+  font-family: 'DM Mono', monospace;
+  font-size: 11px; color: var(--dim);
+  margin-left: 8px;
+}
+.skill-cat-arrow {
+  color: var(--dim); font-size: 18px;
+  transition: transform 0.3s;
+}
+.skill-cat.open .skill-cat-arrow { transform: rotate(180deg); }
+.skill-cat-body {
+  max-height: 0; overflow: hidden;
+  transition: max-height 0.4s ease, padding 0.3s;
+  padding: 0 24px;
+}
+.skill-cat.open .skill-cat-body {
+  max-height: 400px;
+  padding: 0 24px 24px;
+}
+.skill-pills {
+  display: flex; flex-wrap: wrap; gap: 8px;
+  padding-top: 4px;
+  border-top: 1px solid var(--border);
+  padding-top: 16px;
+}
+.skill-pill {
+  font-family: 'DM Mono', monospace;
+  font-size: 12px; padding: 5px 12px;
+  border-radius: 6px;
+  background: var(--bg3); color: var(--text2);
+  border: 1px solid var(--border);
+  transition: border-color 0.2s, color 0.2s;
+}
+.skill-pill:hover { border-color: var(--cyan); color: var(--cyan); }
 
-.skill-row { display: flex; align-items: center; gap: 10px; margin-bottom: 10px; }
-.skill-row:last-child { margin-bottom: 0; }
-.skill-name { font-size: 12px; color: var(--text2); flex: 1; }
-.skill-bar { width: 60px; height: 2px; background: var(--bg4); border-radius: 2px; flex-shrink: 0; }
-.bar-green  { height: 100%; border-radius: 2px; background: var(--green); }
-.bar-red    { height: 100%; border-radius: 2px; background: var(--red); }
-.bar-cyan   { height: 100%; border-radius: 2px; background: var(--cyan); }
-.bar-purple { height: 100%; border-radius: 2px; background: var(--purple); }
-.bar-amber  { height: 100%; border-radius: 2px; background: var(--amber); }
+/* ── PROJECTS ── */
+.proj-featured {
+  background: var(--bg2);
+  border: 1px solid var(--border);
+  border-radius: 16px;
+  padding: 40px;
+  margin-bottom: 20px;
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 48px; align-items: start;
+  transition: border-color 0.2s;
+}
+.proj-featured:hover { border-color: var(--border2); }
+.proj-eyebrow {
+  font-family: 'DM Mono', monospace;
+  font-size: 10px; letter-spacing: 0.12em;
+  text-transform: uppercase; color: var(--cyan);
+  margin-bottom: 12px;
+}
+.proj-title {
+  font-family: 'DM Sans', sans-serif;
+  font-size: 26px; font-weight: 600;
+  letter-spacing: -0.02em; color: var(--text);
+  margin-bottom: 14px;
+}
+.proj-desc {
+  color: var(--text2); font-size: 14px;
+  line-height: 1.75; margin-bottom: 20px;
+}
+.proj-proof {
+  font-family: 'DM Mono', monospace;
+  font-size: 12px; padding: 10px 14px;
+  border-radius: 6px; margin-bottom: 20px;
+  line-height: 1.6;
+}
+.proof-cyan { background: rgba(34,211,238,0.06); color: var(--cyan); border: 1px solid rgba(34,211,238,0.18); }
+.proof-green { background: rgba(52,211,153,0.06); color: var(--green); border: 1px solid rgba(52,211,153,0.18); }
+.proj-tags { display: flex; flex-wrap: wrap; gap: 6px; margin-bottom: 24px; }
+.proj-tag {
+  font-family: 'DM Mono', monospace;
+  font-size: 11px; padding: 3px 10px;
+  border-radius: 4px;
+  background: var(--bg3); color: var(--dim);
+  border: 1px solid var(--border);
+}
+.proj-btns { display: flex; gap: 10px; flex-wrap: wrap; }
+.proj-btn {
+  font-size: 13px; font-weight: 500;
+  padding: 8px 18px; border-radius: 6px;
+  text-decoration: none; display: inline-block;
+  transition: all 0.2s;
+}
+.proj-btn-primary {
+  background: var(--grad); color: var(--bg);
+}
+.proj-btn-primary:hover { opacity: 0.88; transform: translateY(-1px); }
+.proj-btn-ghost {
+  background: transparent;
+  border: 1px solid var(--border2); color: var(--text2);
+}
+.proj-btn-ghost:hover { border-color: var(--cyan); color: var(--cyan); }
+.proj-visual {
+  background: var(--bg3);
+  border: 1px solid var(--border);
+  border-radius: 12px; overflow: hidden;
+  aspect-ratio: 16/10;
+  display: flex; align-items: center; justify-content: center;
+}
+.proj-diagram {
+  width: 100%; height: 100%; padding: 24px;
+}
+
+/* small project cards */
+.proj-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+  gap: 16px;
+}
+.proj-card {
+  background: var(--bg2); border: 1px solid var(--border);
+  border-radius: 12px; padding: 28px;
+  display: flex; flex-direction: column;
+  transition: border-color 0.2s, transform 0.2s;
+}
+.proj-card:hover { border-color: var(--border2); transform: translateY(-3px); }
+.proj-card .proj-title { font-size: 18px; margin-bottom: 10px; }
+.proj-card .proj-desc { flex: 1; }
 
 /* ── EXPERIENCE ── */
-.exp-list { display: flex; flex-direction: column; }
-.exp-item {
-  display: grid; grid-template-columns: 180px 1fr;
-  gap: 32px; padding: 32px 0;
+.timeline { display: flex; flex-direction: column; gap: 0; position: relative; }
+.timeline::before {
+  content: '';
+  position: absolute; left: 0; top: 8px; bottom: 8px;
+  width: 1px;
+  background: linear-gradient(to bottom, var(--cyan), var(--green), transparent);
+}
+.timeline-item {
+  display: grid; grid-template-columns: 200px 1fr;
+  gap: 40px; padding: 32px 0 32px 32px;
   border-bottom: 1px solid var(--border);
+  position: relative;
 }
-.exp-item:last-child { border-bottom: none; }
-.exp-date {
-  font-family: 'JetBrains Mono', monospace;
-  font-size: 11px; color: var(--dim);
-  line-height: 1.6; padding-top: 4px;
+.timeline-item:last-child { border-bottom: none; }
+.timeline-item::before {
+  content: '';
+  position: absolute; left: -5px; top: 38px;
+  width: 10px; height: 10px; border-radius: 50%;
+  background: var(--bg);
+  border: 2px solid var(--cyan);
 }
-.exp-role {
-  font-family: 'Syne', sans-serif;
-  font-size: 17px; font-weight: 700;
-  margin-bottom: 3px; letter-spacing: -0.01em;
+.tl-date {
+  font-family: 'DM Mono', monospace;
+  font-size: 12px; color: var(--dim);
+  line-height: 1.6; padding-top: 3px;
 }
-.exp-org { font-size: 13px; color: var(--cyan); margin-bottom: 14px; }
-.exp-bullets { list-style: none; }
-.exp-bullets li {
-  font-size: 13px; color: var(--dim);
-  padding-left: 18px; position: relative;
+.tl-role {
+  font-size: 17px; font-weight: 600;
+  color: var(--text); margin-bottom: 3px;
+  letter-spacing: -0.01em;
+}
+.tl-org {
+  font-size: 13px; color: var(--cyan);
+  margin-bottom: 14px;
+}
+.tl-list { list-style: none; }
+.tl-list li {
+  font-size: 14px; color: var(--text2);
+  padding-left: 16px; position: relative;
   margin-bottom: 8px; line-height: 1.65;
 }
-.exp-bullets li::before {
-  content: '▸'; position: absolute; left: 0;
-  color: var(--green); font-size: 10px; top: 4px;
+.tl-list li::before {
+  content: ''; position: absolute; left: 0; top: 9px;
+  width: 4px; height: 4px; border-radius: 50%;
+  background: var(--green);
 }
-.exp-award {
+.tl-award {
   display: inline-flex; align-items: center; gap: 6px;
-  margin-top: 8px;
-  background: rgba(244,163,0,0.1);
-  border: 1px solid rgba(244,163,0,0.3);
-  color: var(--amber);
-  font-size: 11px; padding: 4px 12px; border-radius: 20px;
-  font-family: 'JetBrains Mono', monospace;
+  margin-top: 10px;
+  font-family: 'DM Mono', monospace;
+  font-size: 11px; color: #f59e0b;
+  background: rgba(245,158,11,0.08);
+  border: 1px solid rgba(245,158,11,0.25);
+  padding: 4px 12px; border-radius: 20px;
 }
 
 /* ── CERTS ── */
-.cert-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); gap: 12px; }
+.cert-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+  gap: 12px;
+}
 .cert-card {
-  background: var(--bg2);
-  border: 1px solid var(--border);
-  border-radius: 8px; padding: 16px 18px;
-  display: flex; align-items: flex-start; gap: 12px;
-}
-.cert-dot-wrap { padding-top: 4px; flex-shrink: 0; }
-.cert-dot {
-  width: 8px; height: 8px; border-radius: 50%;
-}
-.dot-progress { background: var(--amber); }
-.dot-active   { background: var(--green); }
-.cert-name { font-size: 13px; font-weight: 500; color: var(--text2); margin-bottom: 3px; }
-.cert-issuer { font-size: 11px; color: var(--dim); }
-.cert-status {
-  font-family: 'JetBrains Mono', monospace;
-  font-size: 10px; color: var(--amber); margin-top: 4px;
-}
-
-/* ── BLOG ── */
-.blog-list { display: flex; flex-direction: column; gap: 10px; }
-.blog-item {
-  display: flex; align-items: center; gap: 20px;
-  padding: 16px 20px;
   background: var(--bg2); border: 1px solid var(--border);
-  border-radius: 8px; text-decoration: none; color: inherit;
-  transition: border-color 0.15s;
+  border-radius: 10px; padding: 18px 20px;
+  display: flex; align-items: flex-start; gap: 14px;
+  transition: border-color 0.2s;
 }
-.blog-item:hover { border-color: var(--cyan); }
-.blog-date {
-  font-family: 'JetBrains Mono', monospace;
+.cert-card:hover { border-color: var(--border2); }
+.cert-icon {
+  font-size: 22px; flex-shrink: 0;
+  width: 40px; height: 40px; border-radius: 8px;
+  background: var(--bg3); border: 1px solid var(--border2);
+  display: flex; align-items: center; justify-content: center;
+}
+.cert-name { font-size: 13px; font-weight: 500; color: var(--text2); margin-bottom: 4px; }
+.cert-issuer { font-size: 11px; color: var(--dim); margin-bottom: 6px; }
+.cert-badge {
+  font-family: 'DM Mono', monospace;
+  font-size: 10px; padding: 2px 8px;
+  border-radius: 20px; display: inline-block;
+}
+.badge-progress { background: rgba(245,158,11,0.1); color: #f59e0b; border: 1px solid rgba(245,158,11,0.25); }
+.badge-earned { background: rgba(52,211,153,0.1); color: var(--green); border: 1px solid rgba(52,211,153,0.25); }
+
+/* ── GITHUB ── */
+.github-grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 16px;
+}
+.github-card {
+  background: var(--bg2); border: 1px solid var(--border);
+  border-radius: 10px; overflow: hidden;
+}
+.github-card img { width: 100%; display: block; }
+.github-contrib {
+  grid-column: 1 / -1;
+  background: var(--bg2); border: 1px solid var(--border);
+  border-radius: 10px; padding: 24px;
+}
+.github-contrib-label {
+  font-family: 'DM Mono', monospace;
   font-size: 11px; color: var(--dim);
-  min-width: 52px;
+  letter-spacing: 0.08em; margin-bottom: 14px;
 }
-.blog-title { font-size: 14px; color: var(--text2); flex: 1; line-height: 1.4; }
-.blog-chip {
-  font-family: 'JetBrains Mono', monospace;
-  font-size: 10px; padding: 2px 8px; border-radius: 3px;
-  margin-left: 10px; white-space: nowrap;
-  vertical-align: middle;
-}
-.chip-aws  { background: rgba(56,189,248,0.1); color: var(--cyan); }
-.chip-iam  { background: rgba(167,139,250,0.1); color: var(--purple); }
-.chip-ir   { background: rgba(244,163,0,0.1); color: var(--amber); }
-.chip-arch { background: rgba(0,229,160,0.08); color: var(--green); }
-.blog-arrow { color: var(--dim); font-size: 18px; }
+.github-contrib img { width: 100%; border-radius: 4px; }
 
 /* ── CONTACT ── */
-.contact-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 60px; align-items: start; }
+.contact-grid {
+  display: grid; grid-template-columns: 1fr 1fr;
+  gap: 60px; align-items: start;
+}
 .contact-heading {
-  font-family: 'Syne', sans-serif;
-  font-size: 22px; font-weight: 700;
-  margin-bottom: 12px; letter-spacing: -0.01em;
+  font-size: 20px; font-weight: 600;
+  color: var(--text); margin-bottom: 10px;
+  letter-spacing: -0.01em;
 }
-.contact-sub { color: var(--dim); font-size: 14px; line-height: 1.8; margin-bottom: 28px; }
-.social-stack { display: flex; flex-direction: column; gap: 8px; }
-.soc {
+.contact-sub { color: var(--text2); font-size: 14px; line-height: 1.75; margin-bottom: 28px; }
+.contact-links { display: flex; flex-direction: column; gap: 10px; }
+.contact-link {
   display: flex; align-items: center; gap: 14px;
-  padding: 12px 16px;
+  padding: 14px 18px;
   background: var(--bg2); border: 1px solid var(--border);
-  border-radius: 6px; text-decoration: none; color: var(--text2);
-  font-size: 13px; transition: border-color 0.15s;
+  border-radius: 8px; text-decoration: none; color: var(--text2);
+  font-size: 13px; transition: border-color 0.2s, color 0.2s;
 }
-.soc:hover { border-color: var(--green); }
-.soc-label {
-  font-family: 'JetBrains Mono', monospace;
-  font-size: 10px; color: var(--dim);
-  min-width: 52px; letter-spacing: 0.06em;
+.contact-link:hover { border-color: var(--cyan); color: var(--cyan); }
+.contact-link-label {
+  font-family: 'DM Mono', monospace;
+  font-size: 10px; color: var(--dim); min-width: 56px;
+  letter-spacing: 0.06em;
 }
-.form-group { display: flex; flex-direction: column; gap: 6px; margin-bottom: 14px; }
+.form-field { margin-bottom: 14px; }
 .form-label {
-  font-family: 'JetBrains Mono', monospace;
-  font-size: 11px; color: var(--dim); letter-spacing: 0.06em;
+  font-family: 'DM Mono', monospace;
+  font-size: 11px; color: var(--dim);
+  letter-spacing: 0.06em; display: block; margin-bottom: 6px;
 }
 .form-input, .form-textarea {
-  background: var(--bg2); border: 1px solid var(--border);
-  border-radius: 4px; padding: 10px 14px;
-  color: var(--text); font-size: 13px;
-  font-family: 'Inter', sans-serif; outline: none;
-  transition: border-color 0.15s; width: 100%;
+  width: 100%; background: var(--bg2);
+  border: 1px solid var(--border);
+  border-radius: 8px; padding: 10px 14px;
+  color: var(--text); font-size: 14px;
+  font-family: 'DM Sans', sans-serif;
+  outline: none; transition: border-color 0.2s;
 }
-.form-input:focus, .form-textarea:focus { border-color: var(--green); }
+.form-input:focus, .form-textarea:focus { border-color: var(--cyan); }
 .form-textarea { height: 110px; resize: vertical; }
-.form-btn {
-  background: var(--green); color: var(--bg);
+.form-submit {
+  background: var(--grad); color: var(--bg);
   border: none; padding: 11px 24px;
-  border-radius: 4px; font-size: 13px; font-weight: 700;
-  font-family: 'JetBrains Mono', monospace;
-  cursor: pointer; letter-spacing: 0.04em;
-  transition: opacity 0.15s;
+  border-radius: 8px; font-size: 14px; font-weight: 600;
+  font-family: 'DM Sans', sans-serif;
+  cursor: pointer; transition: opacity 0.2s;
 }
-.form-btn:hover { opacity: 0.88; }
+.form-submit:hover { opacity: 0.88; }
 
 /* ── FOOTER ── */
 footer {
-  padding: 28px 40px;
+  padding: 28px 48px;
   display: flex; justify-content: space-between; align-items: center;
-  border-top: 1px solid var(--border);
-  flex-wrap: wrap; gap: 10px;
+  border-top: 1px solid var(--border); flex-wrap: wrap; gap: 10px;
 }
 .footer-logo {
-  font-family: 'JetBrains Mono', monospace;
-  font-size: 13px; font-weight: 700; color: var(--green);
+  font-family: 'DM Mono', monospace;
+  font-size: 13px; font-weight: 500;
+  background: var(--grad);
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  background-clip: text;
 }
 .footer-links { display: flex; gap: 24px; }
 .footer-links a {
-  font-family: 'JetBrains Mono', monospace;
-  font-size: 11px; color: var(--dim); text-decoration: none;
-  transition: color 0.15s;
-}
-.footer-links a:hover { color: var(--green); }
-.footer-copy {
-  font-family: 'JetBrains Mono', monospace;
+  font-family: 'DM Mono', monospace;
   font-size: 11px; color: var(--dim);
+  text-decoration: none; transition: color 0.2s;
 }
+.footer-links a:hover { color: var(--cyan); }
+.footer-copy { font-family: 'DM Mono', monospace; font-size: 11px; color: var(--dim); }
+
+/* ── SCROLL REVEAL ── */
+.reveal { opacity: 0; transform: translateY(28px); transition: opacity 0.65s ease, transform 0.65s ease; }
+.reveal.visible { opacity: 1; transform: translateY(0); }
 
 /* ── RESPONSIVE ── */
-@media (max-width: 720px) {
+@media (max-width: 860px) {
   nav { padding: 0 20px; }
   .nav-links { display: none; }
-  .hero { padding: 60px 20px; min-height: auto; }
-  .section { padding: 60px 20px; }
-  .about-grid, .contact-grid { grid-template-columns: 1fr; }
-  .exp-item { grid-template-columns: 1fr; gap: 6px; }
+  .section { padding: 64px 20px; }
+  .about-grid { grid-template-columns: 1fr; }
+  .about-photo-wrap { max-width: 280px; margin: 0 auto; }
+  .proj-featured { grid-template-columns: 1fr; }
+  .timeline-item { grid-template-columns: 1fr; gap: 6px; padding-left: 28px; }
+  .contact-grid { grid-template-columns: 1fr; }
+  .github-grid { grid-template-columns: 1fr; }
+  .github-contrib { grid-column: 1; }
   footer { flex-direction: column; text-align: center; }
 }
 
 @media (prefers-reduced-motion: reduce) {
-  .proj-card { transition: none; }
+  .reveal { transition: none; opacity: 1; transform: none; }
+  * { animation-duration: 0.01ms !important; }
 }
 </style>
 </head>
 <body>
 
+<div class="orb orb-1"></div>
+<div class="orb orb-2"></div>
+
+<!-- NAV -->
 <nav>
-  <a class="nav-logo" href="#">OT<span class="slash">/</span>sec</a>
+  <a class="nav-logo" href="#">opeyemi.dev</a>
   <ul class="nav-links">
-    <li><a href="#about">about</a></li>
-    <li><a href="#projects">projects</a></li>
-    <li><a href="#skills">skills</a></li>
-    <li><a href="#experience">experience</a></li>
-    <li><a href="#blog">blog</a></li>
-    <li><a href="#contact">contact</a></li>
+    <li><a href="#about">About</a></li>
+    <li><a href="#skills">Skills</a></li>
+    <li><a href="#projects">Projects</a></li>
+    <li><a href="#experience">Experience</a></li>
+    <li><a href="#github">GitHub</a></li>
+    <li><a href="#contact">Contact</a></li>
   </ul>
-  <a class="nav-hire" href="mailto:opeyemitoriola41@gmail.com">hire_me</a>
+  <a class="nav-cta" href="mailto:opeyemitoriola41@gmail.com">Hire me</a>
 </nav>
 
 <!-- HERO -->
 <div class="hero">
-  <div class="hero-eyebrow">
-    <div class="hero-eyebrow-line"></div>
-    <div class="hero-eyebrow-text">Cloud Security Engineer | AWS Security | Detection Engineering | Security Automation</div>
-  </div>
-  <h1>Opeyemi<br><span class="name-accent">Toriola.</span></h1>
-  <div class="hero-tagline">
-    <span id="typed-line"></span><span class="cursor-blink">|</span>
-  </div>
-  <p class="hero-bio">
-    <strong>Offensive foundation. Defensive execution.</strong> Built my expertise through offensive security labs,
-    cloud attack simulations, and hands-on security research — learning exactly how attackers move through
-    cloud infrastructure, escalate privileges, and evade detection. Now I build the
-    <strong>CSPMs, SOAR platforms, and detection pipelines</strong> that catch those same techniques
-    in production. Every tool I ship has been tested against <strong>live AWS infrastructure</strong>, not a sandbox.
+  <div class="hero-tag"><div class="hero-dot"></div> Available for remote opportunities</div>
+  <h1>Opeyemi<br><span class="grad-text">Toriola</span></h1>
+  <div class="hero-role">Cloud Security Engineer &nbsp;·&nbsp; DevOps &nbsp;·&nbsp; AWS</div>
+  <p class="hero-desc">
+    I build secure cloud infrastructure, automate threat detection, and ship production-grade security platforms that work against real infrastructure, not sandboxes.
   </p>
   <div class="hero-btns">
-    <a class="btn-primary" href="#projects">View Projects</a>
-    <a class="btn-ghost" href="Opeyemi_Toriola_CV.pdf" download="Opeyemi_Toriola_CV.pdf">Download CV ↓</a>
-    <a class="btn-ghost" href="https://github.com/GeekyBlessing" target="_blank" rel="noopener">GitHub ↗</a>
-    <a class="btn-ghost" href="https://linkedin.com/in/toriola-opeyemi" target="_blank" rel="noopener">LinkedIn ↗</a>
+    <a class="btn-grad" href="#projects">View Projects</a>
+    <a class="btn-outline" href="Opeyemi_Toriola_CV.pdf" download="Opeyemi_Toriola_CV.pdf">Download CV</a>
+    <a class="btn-outline" href="https://github.com/GeekyBlessing" target="_blank" rel="noopener">GitHub</a>
   </div>
-  <div class="impact-row">
-    <div class="impact-cell">
-      <div class="impact-n">6→0</div>
-      <div class="impact-l">Live findings auto-remediated</div>
-    </div>
-    <div class="impact-cell">
-      <div class="impact-n">142</div>
-      <div class="impact-l">CI tests passing</div>
-    </div>
-    <div class="impact-cell">
-      <div class="impact-n">34</div>
-      <div class="impact-l">Exploitable IAM paths found</div>
-    </div>
-    <div class="impact-cell">
-      <div class="impact-n">5</div>
-      <div class="impact-l">MITRE ATT&CK tactics chained</div>
-    </div>
+  <div class="hero-socials">
+    <a class="hero-social" href="https://linkedin.com/in/toriola-opeyemi" target="_blank" rel="noopener">
+      <svg viewBox="0 0 24 24" fill="currentColor"><path d="M16 8a6 6 0 016 6v7h-4v-7a2 2 0 00-2-2 2 2 0 00-2 2v7h-4v-7a6 6 0 016-6zM2 9h4v12H2z"/><circle cx="4" cy="4" r="2"/></svg>
+      LinkedIn
+    </a>
+    <a class="hero-social" href="mailto:opeyemitoriola41@gmail.com">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="2" y="4" width="20" height="16" rx="2"/><path d="m22 7-8.97 5.7a1.94 1.94 0 01-2.06 0L2 7"/></svg>
+      Email
+    </a>
+    <a class="hero-social" href="https://toriolaopeyemi.com" target="_blank" rel="noopener">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="10"/><path d="M2 12h20M12 2a15.3 15.3 0 014 10 15.3 15.3 0 01-4 10 15.3 15.3 0 01-4-10 15.3 15.3 0 014-10z"/></svg>
+      Website
+    </a>
+  </div>
+  <div class="scroll-indicator">
+    <div class="scroll-line"></div>
+    <span>scroll</span>
   </div>
 </div>
 
 <!-- ABOUT -->
 <section class="section" id="about">
   <div class="section-inner">
-    <div class="section-header">
-      <span class="section-num">01</span>
-      <span class="section-title">Offensive Foundation. Defensive Execution.</span>
-      <div class="section-line"></div>
-    </div>
     <div class="about-grid">
-      <div class="about-text">
+      <div class="about-text reveal">
+        <div class="section-eyebrow">About</div>
+        <div class="section-heading">Background</div>
         <p>
-          Most cloud security engineers learn how to defend. I built my foundation through
-          <span class="red">offensive security labs, cloud attack simulations, and security research</span> —
-          studying exactly how attackers move through cloud infrastructure, escalate privileges,
-          and evade detection. I understand what a motivated attacker looks for because
-          I've spent time thinking and operating like one in authorized environments.
+          I got into cloud security through curiosity about how things break. While studying Computer Science, I started exploring how misconfigured AWS environments could be exploited, which led me to build tools that detect and fix those exact issues in production.
         </p>
         <p>
-          That perspective changes everything about how I build security tooling. When I designed
-          CloudSentinel's remediation engine, I didn't just ask <em>"what's misconfigured?"</em>
-          I asked <em>"what can an attacker do with this misconfiguration, and how quickly?"</em>
-          The result is a CSPM that reconstructed a <span class="accent">5-tactic MITRE ATT&CK kill chain</span>
-          — Initial Access → Defense Evasion → Credential Access → Lateral Movement → Collection —
-          from real findings on a live AWS account.
+          My experience spans <strong>cloud security engineering, DevOps, and infrastructure automation</strong>. I have worked as a DevOps Engineer at Bincom.dev, interned in cloud security at Cyblack, and spent time as a cybersecurity instructor at both NIIT and AFROSHIELDAI, where I trained engineers on AWS, Terraform, Docker, and Kubernetes.
         </p>
         <p>
-          I'm fully available for remote and global opportunities, specialising in security automation,
-          detection engineering, and cloud security posture management on AWS.
-          Former cybersecurity instructor at NIIT, <strong>Outstanding Mentor Award 2025</strong>.
+          What keeps me going is the challenge of building security systems that are automated, scalable, and actually catch real threats. Every project I ship gets deployed against live AWS infrastructure with real findings, not demo data.
         </p>
-      </div>
-      <div>
-        <div class="about-label">offensive toolkit</div>
-        <div class="threat-card">
-          <div class="threat-card-title">// attack techniques studied & simulated</div>
-          <div class="threat-item"><span class="threat-dot">▸</span>IAM privilege escalation (19+ techniques)</div>
-          <div class="threat-item"><span class="threat-dot">▸</span>Misconfigured S3, EC2, RDS, VPC resources</div>
-          <div class="threat-item"><span class="threat-dot">▸</span>Cross-account role assumption chains</div>
-          <div class="threat-item"><span class="threat-dot">▸</span>CloudTrail log tampering and evasion</div>
-          <div class="threat-item"><span class="threat-dot">▸</span>Credential exposure and lateral movement</div>
-        </div>
-        <div style="height:14px;"></div>
-        <div class="about-label">defensive output</div>
-        <div class="defense-card">
-          <div class="defense-card-title">// what i build to stop it</div>
-          <div class="defense-item"><span class="defense-dot">▸</span>CSPM with auto-remediation and kill chain reconstruction</div>
-          <div class="defense-item"><span class="defense-dot">▸</span>SOAR platform ingesting 5 security telemetry sources</div>
-          <div class="defense-item"><span class="defense-dot">▸</span>Event-driven GuardDuty threat detection pipeline</div>
-          <div class="defense-item"><span class="defense-dot">▸</span>Attack path analyzer mapping real IAM escalation chains</div>
-          <div class="defense-item"><span class="defense-dot">▸</span>Immutable audit logging with tampering detection</div>
+        <div class="about-chips">
+          <span class="chip">AWS</span>
+          <span class="chip">Terraform</span>
+          <span class="chip">Python</span>
+          <span class="chip">Docker</span>
+          <span class="chip">Kubernetes</span>
+          <span class="chip">MITRE ATT&CK</span>
+          <span class="chip">FastAPI</span>
+          <span class="chip">CI/CD</span>
+          <span class="chip">Remote-first</span>
         </div>
       </div>
-    </div>
-  </div>
-</section>
-
-<!-- PROJECTS -->
-<section class="section" id="projects">
-  <div class="section-inner">
-    <div class="section-header">
-      <span class="section-num">02</span>
-      <span class="section-title">Production-Grade Security Tools</span>
-      <div class="section-line"></div>
-    </div>
-    <div class="proj-grid">
-
-      <div class="proj-card">
-        <div class="proj-card-head">
-          <span class="proj-type type-cspm">CSPM</span>
-          <a class="proj-gh" href="https://github.com/GeekyBlessing/Cloudsentinel" target="_blank" rel="noopener">GitHub ↗</a>
-        </div>
-        <div class="proj-name">CloudSentinel</div>
-        <div class="proj-desc">
-          Full-stack cloud security posture management platform. 15 AWS security rules across IAM, S3, EC2,
-          CloudTrail, VPC, EBS, and RDS — each mapped to MITRE ATT&CK with attacker relevance context.
-          Dual-tier auto-remediation (CRITICAL auto-executes, HIGH requires SNS approval). Real-time Slack
-          alerting with severity routing. CIS/NIST/SOC 2/PCI DSS compliance PDF reports.
-          13 FastAPI endpoints, 142 passing tests, GitHub Actions CI/CD with SAST.
-        </div>
-        <div class="proj-proof proof-green">
-          ✓ Live: account 358487322954 (eu-north-1) — 6 findings, 5-tactic kill chain, all 6 remediated, 0 remaining.
-        </div>
-      <div style="margin:20px 0 0; background:#0e1318; border:1px solid #1e2733; border-radius:8px; padding:16px;">
-        <div style="font-family:'JetBrains Mono',monospace; font-size:10px; color:#00e5a0; letter-spacing:0.1em; margin-bottom:12px;">// architecture</div>
-        <svg width="100%" viewBox="0 0 660 310" role="img">
-          <title>CloudSentinel CSPM architecture</title>
-          <desc>Flow from AWS account scanning through rule engine, MITRE mapping, remediation, alerting, and compliance reporting</desc>
-          <defs><marker id="a1" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse"><path d="M2 1L8 5L2 9" fill="none" stroke="context-stroke" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></marker></defs>
-          <!-- Row 1: inputs -->
-          <rect x="20" y="20" width="120" height="44" rx="6" fill="#151b22" stroke="#2a3645" stroke-width="0.5"/>
-          <text font-family="Inter,sans-serif" font-size="12" fill="#b8c5d4" x="80" y="37" text-anchor="middle" dominant-baseline="central">AWS Account</text>
-          <text font-family="Inter,sans-serif" font-size="10" fill="#5c7080" x="80" y="54" text-anchor="middle">IAM · S3 · EC2 · RDS</text>
-          <!-- arrow right -->
-          <line x1="140" y1="42" x2="178" y2="42" stroke="#2a3645" stroke-width="0.5" marker-end="url(#a1)"/>
-          <!-- Rule engine -->
-          <rect x="180" y="14" width="130" height="56" rx="6" fill="#0f2318" stroke="#00e5a0" stroke-width="0.5"/>
-          <text font-family="Inter,sans-serif" font-size="12" font-weight="500" fill="#00e5a0" x="245" y="35" text-anchor="middle" dominant-baseline="central">Rule Engine</text>
-          <text font-family="Inter,sans-serif" font-size="10" fill="#00a371" x="245" y="54" text-anchor="middle">15 security rules</text>
-          <!-- arrow right -->
-          <line x1="310" y1="42" x2="348" y2="42" stroke="#2a3645" stroke-width="0.5" marker-end="url(#a1)"/>
-          <!-- MITRE engine -->
-          <rect x="350" y="14" width="130" height="56" rx="6" fill="#1a0f22" stroke="#a78bfa" stroke-width="0.5"/>
-          <text font-family="Inter,sans-serif" font-size="12" font-weight="500" fill="#a78bfa" x="415" y="35" text-anchor="middle" dominant-baseline="central">MITRE Engine</text>
-          <text font-family="Inter,sans-serif" font-size="10" fill="#7c5fc0" x="415" y="54" text-anchor="middle">Kill chain reconstruction</text>
-          <!-- arrow right -->
-          <line x1="480" y1="42" x2="518" y2="42" stroke="#2a3645" stroke-width="0.5" marker-end="url(#a1)"/>
-          <!-- Findings store -->
-          <rect x="520" y="14" width="120" height="56" rx="6" fill="#151b22" stroke="#2a3645" stroke-width="0.5"/>
-          <text font-family="Inter,sans-serif" font-size="12" fill="#b8c5d4" x="580" y="35" text-anchor="middle" dominant-baseline="central">DynamoDB</text>
-          <text font-family="Inter,sans-serif" font-size="10" fill="#5c7080" x="580" y="54" text-anchor="middle">Findings store</text>
-          <!-- Row 2: remediation outputs — from Rule Engine down -->
-          <line x1="245" y1="70" x2="245" y2="108" stroke="#2a3645" stroke-width="0.5" marker-end="url(#a1)"/>
-          <!-- Remediation -->
-          <rect x="180" y="110" width="130" height="56" rx="6" fill="#0f1e18" stroke="#00e5a0" stroke-width="0.5"/>
-          <text font-family="Inter,sans-serif" font-size="12" font-weight="500" fill="#00e5a0" x="245" y="131" text-anchor="middle" dominant-baseline="central">Auto-remediation</text>
-          <text font-family="Inter,sans-serif" font-size="10" fill="#00a371" x="245" y="150" text-anchor="middle">CRITICAL auto · HIGH SNS</text>
-          <!-- from remediation: two outputs -->
-          <line x1="180" y1="138" x2="142" y2="138" stroke="#2a3645" stroke-width="0.5" marker-end="url(#a1)"/>
-          <rect x="20" y="110" width="120" height="56" rx="6" fill="#151b22" stroke="#2a3645" stroke-width="0.5"/>
-          <text font-family="Inter,sans-serif" font-size="12" fill="#b8c5d4" x="80" y="131" text-anchor="middle" dominant-baseline="central">Slack Alerts</text>
-          <text font-family="Inter,sans-serif" font-size="10" fill="#5c7080" x="80" y="150" text-anchor="middle">Severity-routed</text>
-          <!-- from MITRE down to compliance -->
-          <line x1="415" y1="70" x2="415" y2="108" stroke="#2a3645" stroke-width="0.5" marker-end="url(#a1)"/>
-          <rect x="350" y="110" width="130" height="56" rx="6" fill="#1a1208" stroke="#f4a300" stroke-width="0.5"/>
-          <text font-family="Inter,sans-serif" font-size="12" font-weight="500" fill="#f4a300" x="415" y="131" text-anchor="middle" dominant-baseline="central">Compliance PDF</text>
-          <text font-family="Inter,sans-serif" font-size="10" fill="#b07800" x="415" y="150" text-anchor="middle">CIS · NIST · SOC2 · PCI</text>
-          <!-- from DynamoDB down to FastAPI -->
-          <line x1="580" y1="70" x2="580" y2="108" stroke="#2a3645" stroke-width="0.5" marker-end="url(#a1)"/>
-          <rect x="520" y="110" width="120" height="56" rx="6" fill="#151b22" stroke="#2a3645" stroke-width="0.5"/>
-          <text font-family="Inter,sans-serif" font-size="12" fill="#b8c5d4" x="580" y="131" text-anchor="middle" dominant-baseline="central">FastAPI</text>
-          <text font-family="Inter,sans-serif" font-size="10" fill="#5c7080" x="580" y="150" text-anchor="middle">13 endpoints · 142 tests</text>
-          <!-- Row 3: Terraform IaC label -->
-          <rect x="20" y="220" width="620" height="36" rx="6" fill="#0e1318" stroke="#1e2733" stroke-width="0.5" stroke-dasharray="4 3"/>
-          <text font-family="Inter,sans-serif" font-size="11" fill="#5c7080" x="330" y="238" text-anchor="middle" dominant-baseline="central">Terraform IaC  ·  GitHub Actions CI/CD  ·  KMS encryption  ·  Cross-account scanner role</text>
-          <!-- proof line -->
-          <text font-family="'JetBrains Mono',monospace" font-size="10" fill="#00e5a0" x="330" y="276" text-anchor="middle">✓  Live: 6 findings detected · 5-tactic kill chain · all 6 auto-remediated · 0 remaining</text>
-        </svg>
+      <div class="about-photo-wrap reveal">
+        <div class="about-photo-glow"></div>
+        <img class="about-photo" src="profile.jpg" alt="Opeyemi Toriola">
       </div>
-        <div class="proj-tags">
-          <span class="tag">Python</span><span class="tag">FastAPI</span><span class="tag">React</span>
-          <span class="tag">DynamoDB</span><span class="tag">Terraform</span><span class="tag">MITRE ATT&CK</span>
-          <span class="tag">GitHub Actions</span>
-        </div>
-      </div>
-
-      <div class="proj-card">
-        <div class="proj-card-head">
-          <span class="proj-type type-soar">SOAR</span>
-          <a class="proj-gh" href="https://github.com/GeekyBlessing/soar-platform" target="_blank" rel="noopener">GitHub ↗</a>
-        </div>
-        <div class="proj-name">Cloud-Native SOAR Platform</div>
-        <div class="proj-desc">
-          8-microservice SOAR normalising alerts from AWS Security Hub, GuardDuty, CrowdStrike Falcon,
-          Splunk ES, and Wiz Cloud into a canonical Pydantic model with SHA-256 fingerprinting.
-          Sliding-window IoC correlation engine. MITRE ATT&CK auto-mapping and Step Functions
-          response playbooks: EC2 forensic isolation, IAM lockdown, S3 remediation.
-          EKS deployment with Terraform IRSA, Helm, Kinesis/SQS/EventBridge streaming.
-        </div>
-        <div class="proj-proof proof-cyan">
-          ✓ 38 passing tests, green CI/CD. HMAC-verified webhooks. Multi-source correlation live.
-        </div>
-      <div style="margin:20px 0 0; background:#0e1318; border:1px solid #1e2733; border-radius:8px; padding:16px;">
-        <div style="font-family:'JetBrains Mono',monospace; font-size:10px; color:#38bdf8; letter-spacing:0.1em; margin-bottom:12px;">// architecture</div>
-        <svg width="100%" viewBox="0 0 660 300" role="img">
-          <title>Cloud-Native SOAR Platform architecture</title>
-          <desc>Multiple security telemetry sources feeding a normalisation layer, correlation engine, MITRE mapping, and Step Functions response playbooks</desc>
-          <defs><marker id="a2" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse"><path d="M2 1L8 5L2 9" fill="none" stroke="context-stroke" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></marker></defs>
-          <!-- Sources column -->
-          <text font-family="Inter,sans-serif" font-size="10" fill="#5c7080" x="70" y="18" text-anchor="middle">Sources</text>
-          <rect x="10" y="26" width="120" height="30" rx="4" fill="#151b22" stroke="#2a3645" stroke-width="0.5"/>
-          <text font-family="Inter,sans-serif" font-size="11" fill="#b8c5d4" x="70" y="41" text-anchor="middle" dominant-baseline="central">Security Hub</text>
-          <rect x="10" y="62" width="120" height="30" rx="4" fill="#151b22" stroke="#2a3645" stroke-width="0.5"/>
-          <text font-family="Inter,sans-serif" font-size="11" fill="#b8c5d4" x="70" y="77" text-anchor="middle" dominant-baseline="central">GuardDuty</text>
-          <rect x="10" y="98" width="120" height="30" rx="4" fill="#151b22" stroke="#2a3645" stroke-width="0.5"/>
-          <text font-family="Inter,sans-serif" font-size="11" fill="#b8c5d4" x="70" y="113" text-anchor="middle" dominant-baseline="central">CrowdStrike</text>
-          <rect x="10" y="134" width="120" height="30" rx="4" fill="#151b22" stroke="#2a3645" stroke-width="0.5"/>
-          <text font-family="Inter,sans-serif" font-size="11" fill="#b8c5d4" x="70" y="149" text-anchor="middle" dominant-baseline="central">Splunk ES</text>
-          <rect x="10" y="170" width="120" height="30" rx="4" fill="#151b22" stroke="#2a3645" stroke-width="0.5"/>
-          <text font-family="Inter,sans-serif" font-size="11" fill="#b8c5d4" x="70" y="185" text-anchor="middle" dominant-baseline="central">Wiz Cloud</text>
-          <!-- Arrows from sources to normalise -->
-          <line x1="130" y1="41" x2="168" y2="110" stroke="#2a3645" stroke-width="0.5" marker-end="url(#a2)"/>
-          <line x1="130" y1="77" x2="168" y2="112" stroke="#2a3645" stroke-width="0.5" marker-end="url(#a2)"/>
-          <line x1="130" y1="113" x2="168" y2="114" stroke="#2a3645" stroke-width="0.5" marker-end="url(#a2)"/>
-          <line x1="130" y1="149" x2="168" y2="116" stroke="#2a3645" stroke-width="0.5" marker-end="url(#a2)"/>
-          <line x1="130" y1="185" x2="168" y2="118" stroke="#2a3645" stroke-width="0.5" marker-end="url(#a2)"/>
-          <!-- Normalisation -->
-          <rect x="170" y="80" width="130" height="60" rx="6" fill="#0a1a2a" stroke="#38bdf8" stroke-width="0.5"/>
-          <text font-family="Inter,sans-serif" font-size="12" font-weight="500" fill="#38bdf8" x="235" y="101" text-anchor="middle" dominant-baseline="central">Normalisation</text>
-          <text font-family="Inter,sans-serif" font-size="10" fill="#1e6a8a" x="235" y="120" text-anchor="middle">Pydantic · SHA-256</text>
-          <!-- arrow right -->
-          <line x1="300" y1="110" x2="338" y2="110" stroke="#2a3645" stroke-width="0.5" marker-end="url(#a2)"/>
-          <!-- Correlation -->
-          <rect x="340" y="80" width="130" height="60" rx="6" fill="#0a1a2a" stroke="#38bdf8" stroke-width="0.5"/>
-          <text font-family="Inter,sans-serif" font-size="12" font-weight="500" fill="#38bdf8" x="405" y="101" text-anchor="middle" dominant-baseline="central">IoC Correlation</text>
-          <text font-family="Inter,sans-serif" font-size="10" fill="#1e6a8a" x="405" y="120" text-anchor="middle">Sliding-window engine</text>
-          <!-- arrow right -->
-          <line x1="470" y1="110" x2="508" y2="110" stroke="#2a3645" stroke-width="0.5" marker-end="url(#a2)"/>
-          <!-- Response -->
-          <rect x="510" y="60" width="130" height="100" rx="6" fill="#0f1e18" stroke="#00e5a0" stroke-width="0.5"/>
-          <text font-family="Inter,sans-serif" font-size="12" font-weight="500" fill="#00e5a0" x="575" y="82" text-anchor="middle" dominant-baseline="central">Step Functions</text>
-          <text font-family="Inter,sans-serif" font-size="10" fill="#00a371" x="575" y="100" text-anchor="middle">EC2 isolation</text>
-          <text font-family="Inter,sans-serif" font-size="10" fill="#00a371" x="575" y="116" text-anchor="middle">IAM lockdown</text>
-          <text font-family="Inter,sans-serif" font-size="10" fill="#00a371" x="575" y="132" text-anchor="middle">S3 remediation</text>
-          <!-- Streaming layer -->
-          <rect x="170" y="200" width="470" height="32" rx="4" fill="#0e1318" stroke="#1e2733" stroke-width="0.5" stroke-dasharray="4 3"/>
-          <text font-family="Inter,sans-serif" font-size="11" fill="#5c7080" x="405" y="216" text-anchor="middle" dominant-baseline="central">Kinesis  ·  SQS  ·  EventBridge  ·  EKS + Terraform IRSA  ·  38 tests</text>
-          <!-- proof -->
-          <text font-family="'JetBrains Mono',monospace" font-size="10" fill="#38bdf8" x="330" y="268" text-anchor="middle">✓  8 microservices · HMAC-verified webhooks · multi-source correlation live</text>
-        </svg>
-      </div>
-        <div class="proj-tags">
-          <span class="tag">Python</span><span class="tag">FastAPI</span><span class="tag">PostgreSQL</span>
-          <span class="tag">Redis</span><span class="tag">EKS</span><span class="tag">Step Functions</span>
-          <span class="tag">Kinesis</span>
-        </div>
-      </div>
-
-      <div class="proj-card">
-        <div class="proj-card-head">
-          <span class="proj-type type-attack">Attack Path</span>
-          <a class="proj-gh" href="https://github.com/GeekyBlessing/aws-attack-path-analyzer" target="_blank" rel="noopener">GitHub ↗</a>
-        </div>
-        <div class="proj-name">AWS Attack Path Analyzer</div>
-        <div class="proj-desc">
-          Python CLI and FastAPI tool automatically discovering privilege escalation paths, lateral movement
-          opportunities, cross-account attack chains, and exposed sensitive resources across AWS environments.
-          SCP-awareness engine traverses the full AWS Organizations OU chain to eliminate false positives.
-          Condition key evaluator inspects IAM policy conditions (MFA, SourceIP, SourceVpc) classifying paths
-          as EXPOSED, CONDITIONAL, or BLOCKED. Risk scoring engine (0–100) weighing severity,
-          exploitability, asset value, and control effectiveness. Boardroom-ready executive summary +
-          interactive D3.js force graph + 10-endpoint FastAPI REST API.
-        </div>
-        <div class="proj-proof proof-red">
-          ✓ Live: 34 exploitable paths · 16 CRITICAL · risk score 95/100 · cross-account path to Log Archive account detected.
-        </div>
-      <div style="margin:20px 0 0; background:#0e1318; border:1px solid #1e2733; border-radius:8px; padding:16px;">
-        <div style="font-family:'JetBrains Mono',monospace; font-size:10px; color:#ff4d6d; letter-spacing:0.1em; margin-bottom:12px;">// architecture</div>
-        <svg width="100%" viewBox="0 0 660 290" role="img">
-          <title>AWS Attack Path Analyzer architecture</title>
-          <desc>IAM policy scanning feeding a NetworkX graph engine with SCP-awareness and condition key evaluation, risk-scored and output as D3.js force graph reports</desc>
-          <defs><marker id="a3" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse"><path d="M2 1L8 5L2 9" fill="none" stroke="context-stroke" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></marker></defs>
-          <!-- Input: IAM Scanner -->
-          <rect x="10" y="94" width="110" height="44" rx="6" fill="#151b22" stroke="#2a3645" stroke-width="0.5"/>
-          <text font-family="Inter,sans-serif" font-size="11" fill="#b8c5d4" x="65" y="111" text-anchor="middle" dominant-baseline="central">IAM Scanner</text>
-          <text font-family="Inter,sans-serif" font-size="10" fill="#5c7080" x="65" y="128" text-anchor="middle">Policies · roles · users</text>
-          <line x1="120" y1="116" x2="148" y2="116" stroke="#2a3645" stroke-width="0.5" marker-end="url(#a3)"/>
-          <!-- SCP engine -->
-          <rect x="150" y="60" width="130" height="44" rx="6" fill="#1a0a10" stroke="#ff4d6d" stroke-width="0.5"/>
-          <text font-family="Inter,sans-serif" font-size="11" font-weight="500" fill="#ff4d6d" x="215" y="77" text-anchor="middle" dominant-baseline="central">SCP Awareness</text>
-          <text font-family="Inter,sans-serif" font-size="10" fill="#8a2030" x="215" y="94" text-anchor="middle">OU chain traversal</text>
-          <!-- Condition eval -->
-          <rect x="150" y="128" width="130" height="44" rx="6" fill="#1a0a10" stroke="#ff4d6d" stroke-width="0.5"/>
-          <text font-family="Inter,sans-serif" font-size="11" font-weight="500" fill="#ff4d6d" x="215" y="145" text-anchor="middle" dominant-baseline="central">Condition Evaluator</text>
-          <text font-family="Inter,sans-serif" font-size="10" fill="#8a2030" x="215" y="162" text-anchor="middle">MFA · SourceIP · VPC</text>
-          <!-- arrows from scanner to both -->
-          <line x1="148" y1="108" x2="148" y2="82" stroke="#2a3645" stroke-width="0.5"/>
-          <line x1="148" y1="82" x2="148" y2="82" stroke="#2a3645" stroke-width="0.5" marker-end="url(#a3)"/>
-          <line x1="148" y1="124" x2="148" y2="150" stroke="#2a3645" stroke-width="0.5" marker-end="url(#a3)"/>
-          <!-- arrows into NetworkX -->
-          <line x1="280" y1="82" x2="318" y2="108" stroke="#2a3645" stroke-width="0.5" marker-end="url(#a3)"/>
-          <line x1="280" y1="150" x2="318" y2="124" stroke="#2a3645" stroke-width="0.5" marker-end="url(#a3)"/>
-          <!-- NetworkX Graph -->
-          <rect x="320" y="82" width="130" height="68" rx="6" fill="#1a0a10" stroke="#ff4d6d" stroke-width="0.5"/>
-          <text font-family="Inter,sans-serif" font-size="11" font-weight="500" fill="#ff4d6d" x="385" y="102" text-anchor="middle" dominant-baseline="central">NetworkX Graph</text>
-          <text font-family="Inter,sans-serif" font-size="10" fill="#8a2030" x="385" y="118" text-anchor="middle">34 paths · 16 CRITICAL</text>
-          <text font-family="Inter,sans-serif" font-size="10" fill="#8a2030" x="385" y="134" text-anchor="middle">Cross-account chains</text>
-          <line x1="450" y1="116" x2="478" y2="116" stroke="#2a3645" stroke-width="0.5" marker-end="url(#a3)"/>
-          <!-- Risk Scorer -->
-          <rect x="480" y="94" width="110" height="44" rx="6" fill="#1a1208" stroke="#f4a300" stroke-width="0.5"/>
-          <text font-family="Inter,sans-serif" font-size="11" font-weight="500" fill="#f4a300" x="535" y="111" text-anchor="middle" dominant-baseline="central">Risk Scorer</text>
-          <text font-family="Inter,sans-serif" font-size="10" fill="#b07800" x="535" y="128" text-anchor="middle">0–100 · 95/100 live</text>
-          <!-- two outputs -->
-          <line x1="535" y1="94" x2="535" y2="56" stroke="#2a3645" stroke-width="0.5" marker-end="url(#a3)"/>
-          <line x1="590" y1="116" x2="618" y2="116" stroke="#2a3645" stroke-width="0.5" marker-end="url(#a3)"/>
-          <!-- D3 output -->
-          <rect x="536" y="30" width="114" height="26" rx="4" fill="#0a1a2a" stroke="#38bdf8" stroke-width="0.5"/>
-          <text font-family="Inter,sans-serif" font-size="11" fill="#38bdf8" x="593" y="43" text-anchor="middle" dominant-baseline="central">D3.js force graph</text>
-          <!-- FastAPI output -->
-          <rect x="620" y="94" width="30" height="44" rx="4" fill="#151b22" stroke="#2a3645" stroke-width="0.5"/>
-          <text font-family="Inter,sans-serif" font-size="9" fill="#5c7080" x="635" y="116" text-anchor="middle" dominant-baseline="central">API</text>
-          <!-- base layer -->
-          <rect x="10" y="212" width="640" height="28" rx="4" fill="#0e1318" stroke="#1e2733" stroke-width="0.5" stroke-dasharray="4 3"/>
-          <text font-family="Inter,sans-serif" font-size="11" fill="#5c7080" x="330" y="226" text-anchor="middle" dominant-baseline="central">FastAPI  ·  Docker  ·  GitHub Actions  ·  Bandit SAST  ·  Swagger UI</text>
-          <!-- proof -->
-          <text font-family="'JetBrains Mono',monospace" font-size="10" fill="#ff4d6d" x="330" y="262" text-anchor="middle">✓  34 exploitable paths · 16 CRITICAL · 95/100 risk · cross-account lateral movement detected</text>
-        </svg>
-      </div>
-        <div class="proj-tags">
-          <span class="tag">Python</span><span class="tag">FastAPI</span><span class="tag">NetworkX</span>
-          <span class="tag">D3.js</span><span class="tag">IAM</span><span class="tag">SCP-aware</span>
-          <span class="tag">Docker</span><span class="tag">GitHub Actions</span>
-        </div>
-      </div>
-
-      <div class="proj-card">
-        <div class="proj-card-head">
-          <span class="proj-type type-pipeline">Detection</span>
-          <a class="proj-gh" href="https://github.com/GeekyBlessing/aws-guardduty-alerting-pipeline" target="_blank" rel="noopener">GitHub ↗</a>
-        </div>
-        <div class="proj-name">GuardDuty Threat Detection Pipeline</div>
-        <div class="proj-desc">
-          Event-driven detection pipeline using GuardDuty, EventBridge, Lambda, CloudTrail, DynamoDB,
-          and SNS with MITRE ATT&CK mapping and dynamic blast radius scoring.
-          Severity-tiered auto-remediation: IAM lockdown, EC2 forensic isolation, S3 response.
-          Deployed via Terraform in eu-north-1. Captured a real Severity 8 UnauthorizedAccess
-          finding as a documented live case study during development.
-        </div>
-        <div class="proj-proof proof-purple">
-          ✓ Real Severity 8 finding captured and documented end-to-end in production.
-        </div>
-      <div style="margin:20px 0 0; background:#0e1318; border:1px solid #1e2733; border-radius:8px; padding:16px;">
-        <div style="font-family:'JetBrains Mono',monospace; font-size:10px; color:#a78bfa; letter-spacing:0.1em; margin-bottom:12px;">// architecture</div>
-        <svg width="100%" viewBox="0 0 660 280" role="img">
-          <title>GuardDuty threat detection pipeline architecture</title>
-          <desc>GuardDuty findings flowing through EventBridge to Lambda enrichment, DynamoDB logging, MITRE mapping, risk scoring, and severity-tiered auto-remediation</desc>
-          <defs><marker id="a4" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse"><path d="M2 1L8 5L2 9" fill="none" stroke="context-stroke" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></marker></defs>
-          <!-- GuardDuty -->
-          <rect x="20" y="90" width="110" height="50" rx="6" fill="#1a0a10" stroke="#ff4d6d" stroke-width="0.5"/>
-          <text font-family="Inter,sans-serif" font-size="12" font-weight="500" fill="#ff4d6d" x="75" y="109" text-anchor="middle" dominant-baseline="central">GuardDuty</text>
-          <text font-family="Inter,sans-serif" font-size="10" fill="#8a2030" x="75" y="126" text-anchor="middle">Finding generated</text>
-          <line x1="130" y1="115" x2="158" y2="115" stroke="#2a3645" stroke-width="0.5" marker-end="url(#a4)"/>
-          <!-- EventBridge -->
-          <rect x="160" y="90" width="110" height="50" rx="6" fill="#151b22" stroke="#2a3645" stroke-width="0.5"/>
-          <text font-family="Inter,sans-serif" font-size="12" fill="#b8c5d4" x="215" y="109" text-anchor="middle" dominant-baseline="central">EventBridge</text>
-          <text font-family="Inter,sans-serif" font-size="10" fill="#5c7080" x="215" y="126" text-anchor="middle">Rule matching</text>
-          <line x1="270" y1="115" x2="298" y2="115" stroke="#2a3645" stroke-width="0.5" marker-end="url(#a4)"/>
-          <!-- Lambda -->
-          <rect x="300" y="76" width="120" height="78" rx="6" fill="#1a0a22" stroke="#a78bfa" stroke-width="0.5"/>
-          <text font-family="Inter,sans-serif" font-size="12" font-weight="500" fill="#a78bfa" x="360" y="96" text-anchor="middle" dominant-baseline="central">Lambda</text>
-          <text font-family="Inter,sans-serif" font-size="10" fill="#6040a0" x="360" y="112" text-anchor="middle">Enrich + MITRE map</text>
-          <text font-family="Inter,sans-serif" font-size="10" fill="#6040a0" x="360" y="128" text-anchor="middle">Risk score + route</text>
-          <!-- from Lambda: DynamoDB up, SNS down, remediation right -->
-          <line x1="360" y1="76" x2="360" y2="48" stroke="#2a3645" stroke-width="0.5" marker-end="url(#a4)"/>
-          <rect x="300" y="18" width="120" height="30" rx="4" fill="#151b22" stroke="#2a3645" stroke-width="0.5"/>
-          <text font-family="Inter,sans-serif" font-size="11" fill="#b8c5d4" x="360" y="33" text-anchor="middle" dominant-baseline="central">DynamoDB log</text>
-          <line x1="360" y1="154" x2="360" y2="176" stroke="#2a3645" stroke-width="0.5" marker-end="url(#a4)"/>
-          <rect x="300" y="178" width="120" height="30" rx="4" fill="#151b22" stroke="#2a3645" stroke-width="0.5"/>
-          <text font-family="Inter,sans-serif" font-size="11" fill="#b8c5d4" x="360" y="193" text-anchor="middle" dominant-baseline="central">SNS alert</text>
-          <!-- arrow right to remediation -->
-          <line x1="420" y1="115" x2="458" y2="115" stroke="#2a3645" stroke-width="0.5" marker-end="url(#a4)"/>
-          <!-- Remediation block -->
-          <rect x="460" y="66" width="180" height="98" rx="6" fill="#0f1e18" stroke="#00e5a0" stroke-width="0.5"/>
-          <text font-family="Inter,sans-serif" font-size="12" font-weight="500" fill="#00e5a0" x="550" y="86" text-anchor="middle" dominant-baseline="central">Auto-remediation</text>
-          <text font-family="Inter,sans-serif" font-size="10" fill="#00a371" x="550" y="104" text-anchor="middle">IAM lockdown (CRITICAL)</text>
-          <text font-family="Inter,sans-serif" font-size="10" fill="#00a371" x="550" y="120" text-anchor="middle">EC2 forensic isolation</text>
-          <text font-family="Inter,sans-serif" font-size="10" fill="#00a371" x="550" y="136" text-anchor="middle">S3 remediation</text>
-          <!-- Terraform label -->
-          <rect x="20" y="224" width="620" height="30" rx="4" fill="#0e1318" stroke="#1e2733" stroke-width="0.5" stroke-dasharray="4 3"/>
-          <text font-family="Inter,sans-serif" font-size="11" fill="#5c7080" x="330" y="239" text-anchor="middle" dominant-baseline="central">Terraform IaC  ·  eu-north-1  ·  MITRE ATT&amp;CK mapping  ·  dynamic blast radius scoring</text>
-          <!-- proof -->
-          <text font-family="'JetBrains Mono',monospace" font-size="10" fill="#a78bfa" x="330" y="268" text-anchor="middle">✓  Real Severity 8 UnauthorizedAccess finding captured and documented end-to-end</text>
-        </svg>
-      </div>
-        <div class="proj-tags">
-          <span class="tag">Node.js</span><span class="tag">Lambda</span><span class="tag">GuardDuty</span>
-          <span class="tag">EventBridge</span><span class="tag">DynamoDB</span><span class="tag">Terraform</span>
-        </div>
-      </div>
-
     </div>
   </div>
 </section>
@@ -963,58 +739,292 @@ footer {
 <!-- SKILLS -->
 <section class="section" id="skills">
   <div class="section-inner">
-    <div class="section-header">
-      <span class="section-num">03</span>
-      <span class="section-title">Technical Stack</span>
-      <div class="section-line"></div>
+    <div class="section-eyebrow reveal">Technical Skills</div>
+    <div class="section-heading reveal">What I work with</div>
+    <p class="section-sub reveal">Grouped by domain. Click any category to expand.</p>
+    <div class="skills-accordion reveal">
+
+      <div class="skill-cat open">
+        <div class="skill-cat-header" onclick="toggleCat(this)">
+          <div class="skill-cat-left">
+            <div class="skill-cat-icon" style="background:rgba(34,211,238,0.1);">☁️</div>
+            <div>
+              <span class="skill-cat-name">Cloud & AWS</span>
+              <span class="skill-cat-count">14 services</span>
+            </div>
+          </div>
+          <span class="skill-cat-arrow">⌄</span>
+        </div>
+        <div class="skill-cat-body">
+          <div class="skill-pills">
+            <span class="skill-pill">AWS GuardDuty</span>
+            <span class="skill-pill">Security Hub</span>
+            <span class="skill-pill">IAM</span>
+            <span class="skill-pill">CloudTrail</span>
+            <span class="skill-pill">VPC Flow Logs</span>
+            <span class="skill-pill">S3</span>
+            <span class="skill-pill">EC2</span>
+            <span class="skill-pill">EKS</span>
+            <span class="skill-pill">ECS</span>
+            <span class="skill-pill">Lambda</span>
+            <span class="skill-pill">EventBridge</span>
+            <span class="skill-pill">KMS</span>
+            <span class="skill-pill">DynamoDB</span>
+            <span class="skill-pill">Step Functions</span>
+          </div>
+        </div>
+      </div>
+
+      <div class="skill-cat">
+        <div class="skill-cat-header" onclick="toggleCat(this)">
+          <div class="skill-cat-left">
+            <div class="skill-cat-icon" style="background:rgba(52,211,153,0.1);">🔒</div>
+            <div>
+              <span class="skill-cat-name">Security & Detection</span>
+              <span class="skill-cat-count">9 tools</span>
+            </div>
+          </div>
+          <span class="skill-cat-arrow">⌄</span>
+        </div>
+        <div class="skill-cat-body">
+          <div class="skill-pills">
+            <span class="skill-pill">MITRE ATT&CK</span>
+            <span class="skill-pill">Kill Chain Analysis</span>
+            <span class="skill-pill">Blast Radius Scoring</span>
+            <span class="skill-pill">SOAR</span>
+            <span class="skill-pill">Splunk</span>
+            <span class="skill-pill">IoC Analysis</span>
+            <span class="skill-pill">Incident Response</span>
+            <span class="skill-pill">Burp Suite</span>
+            <span class="skill-pill">Metasploit</span>
+          </div>
+        </div>
+      </div>
+
+      <div class="skill-cat">
+        <div class="skill-cat-header" onclick="toggleCat(this)">
+          <div class="skill-cat-left">
+            <div class="skill-cat-icon" style="background:rgba(167,139,250,0.1);">⚙️</div>
+            <div>
+              <span class="skill-cat-name">DevOps & IaC</span>
+              <span class="skill-cat-count">8 tools</span>
+            </div>
+          </div>
+          <span class="skill-cat-arrow">⌄</span>
+        </div>
+        <div class="skill-cat-body">
+          <div class="skill-pills">
+            <span class="skill-pill">Terraform</span>
+            <span class="skill-pill">Docker</span>
+            <span class="skill-pill">Kubernetes</span>
+            <span class="skill-pill">GitHub Actions</span>
+            <span class="skill-pill">CloudFormation</span>
+            <span class="skill-pill">Helm</span>
+            <span class="skill-pill">Bandit SAST</span>
+            <span class="skill-pill">Prometheus</span>
+          </div>
+        </div>
+      </div>
+
+      <div class="skill-cat">
+        <div class="skill-cat-header" onclick="toggleCat(this)">
+          <div class="skill-cat-left">
+            <div class="skill-cat-icon" style="background:rgba(34,211,238,0.08);">💻</div>
+            <div>
+              <span class="skill-cat-name">Programming</span>
+              <span class="skill-cat-count">7 languages & frameworks</span>
+            </div>
+          </div>
+          <span class="skill-cat-arrow">⌄</span>
+        </div>
+        <div class="skill-cat-body">
+          <div class="skill-pills">
+            <span class="skill-pill">Python</span>
+            <span class="skill-pill">FastAPI</span>
+            <span class="skill-pill">Pydantic</span>
+            <span class="skill-pill">asyncio</span>
+            <span class="skill-pill">Node.js</span>
+            <span class="skill-pill">JavaScript</span>
+            <span class="skill-pill">Bash</span>
+          </div>
+        </div>
+      </div>
+
+      <div class="skill-cat">
+        <div class="skill-cat-header" onclick="toggleCat(this)">
+          <div class="skill-cat-left">
+            <div class="skill-cat-icon" style="background:rgba(52,211,153,0.08);">📋</div>
+            <div>
+              <span class="skill-cat-name">Compliance</span>
+              <span class="skill-cat-count">4 frameworks</span>
+            </div>
+          </div>
+          <span class="skill-cat-arrow">⌄</span>
+        </div>
+        <div class="skill-cat-body">
+          <div class="skill-pills">
+            <span class="skill-pill">CIS AWS Foundations v1.5</span>
+            <span class="skill-pill">NIST CSF</span>
+            <span class="skill-pill">SOC 2 Type II</span>
+            <span class="skill-pill">PCI DSS v4.0</span>
+          </div>
+        </div>
+      </div>
+
     </div>
-    <div class="skills-cols">
-      <div class="skill-group">
-        <div class="sg-title sg-green">AWS Security</div>
-        <div class="skill-row"><span class="skill-name">GuardDuty / Security Hub</span><div class="skill-bar"><div class="bar-green" style="width:95%"></div></div></div>
-        <div class="skill-row"><span class="skill-name">IAM / SCPs</span><div class="skill-bar"><div class="bar-green" style="width:93%"></div></div></div>
-        <div class="skill-row"><span class="skill-name">CloudTrail / Config</span><div class="skill-bar"><div class="bar-green" style="width:91%"></div></div></div>
-        <div class="skill-row"><span class="skill-name">KMS / EventBridge</span><div class="skill-bar"><div class="bar-green" style="width:89%"></div></div></div>
-        <div class="skill-row"><span class="skill-name">Lambda / Step Functions</span><div class="skill-bar"><div class="bar-green" style="width:87%"></div></div></div>
-        <div class="skill-row"><span class="skill-name">EKS / S3 / VPC</span><div class="skill-bar"><div class="bar-green" style="width:85%"></div></div></div>
+  </div>
+</section>
+
+<!-- PROJECTS -->
+<section class="section" id="projects">
+  <div class="section-inner">
+    <div class="section-eyebrow reveal">Projects</div>
+    <div class="section-heading reveal">Things I have built</div>
+    <p class="section-sub reveal">All deployed against live AWS infrastructure. Real findings, real fixes.</p>
+
+    <!-- CLOUDSENTINEL FEATURED -->
+    <div class="proj-featured reveal">
+      <div>
+        <div class="proj-eyebrow">Flagship Project</div>
+        <div class="proj-title">CloudSentinel</div>
+        <p class="proj-desc">
+          A full-stack cloud security posture management platform with 15 AWS security rules spanning IAM, S3, EC2, CloudTrail, VPC, EBS, and RDS. Each rule is mapped to a MITRE ATT&CK technique with context explaining exactly how the misconfiguration enables that technique. The remediation engine runs two tiers: auto-execute for critical findings, SNS approval workflow for high severity. Compliance reports map findings to CIS, NIST, SOC 2, and PCI DSS.
+        </p>
+        <div class="proj-proof proof-cyan">
+          Scanned account 358487322954 (eu-north-1) — 6 findings, 5-tactic kill chain reconstructed, all 6 remediated, 0 remaining.
+        </div>
+        <div class="proj-tags">
+          <span class="proj-tag">Python</span>
+          <span class="proj-tag">FastAPI</span>
+          <span class="proj-tag">React</span>
+          <span class="proj-tag">DynamoDB</span>
+          <span class="proj-tag">Terraform</span>
+          <span class="proj-tag">MITRE ATT&CK</span>
+          <span class="proj-tag">GitHub Actions</span>
+        </div>
+        <div class="proj-btns">
+          <a class="proj-btn proj-btn-primary" href="https://github.com/GeekyBlessing/Cloudsentinel" target="_blank" rel="noopener">GitHub</a>
+        </div>
       </div>
-      <div class="skill-group">
-        <div class="sg-title sg-red">Offensive Security</div>
-        <div class="skill-row"><span class="skill-name">Penetration Testing</span><div class="skill-bar"><div class="bar-red" style="width:93%"></div></div></div>
-        <div class="skill-row"><span class="skill-name">IAM Privesc (19+ techniques)</span><div class="skill-bar"><div class="bar-red" style="width:91%"></div></div></div>
-        <div class="skill-row"><span class="skill-name">MITRE ATT&CK</span><div class="skill-bar"><div class="bar-red" style="width:90%"></div></div></div>
-        <div class="skill-row"><span class="skill-name">Burp Suite / Metasploit</span><div class="skill-bar"><div class="bar-red" style="width:87%"></div></div></div>
-        <div class="skill-row"><span class="skill-name">Kali Linux / Nmap</span><div class="skill-bar"><div class="bar-red" style="width:88%"></div></div></div>
-        <div class="skill-row"><span class="skill-name">Kill Chain / Blast Radius</span><div class="skill-bar"><div class="bar-red" style="width:89%"></div></div></div>
+      <div class="proj-visual">
+        <svg class="proj-diagram" viewBox="0 0 400 240" role="img" aria-label="CloudSentinel architecture">
+          <defs>
+            <marker id="arr" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="5" markerHeight="5" orient="auto">
+              <path d="M2 1L8 5L2 9" fill="none" stroke="#22d3ee" stroke-width="1.5" stroke-linecap="round"/>
+            </marker>
+          </defs>
+          <rect x="10" y="90" width="80" height="40" rx="6" fill="#111720" stroke="#1a2235"/>
+          <text font-family="DM Sans,sans-serif" font-size="10" fill="#a8b8cc" x="50" y="108" text-anchor="middle">AWS Account</text>
+          <text font-family="DM Sans,sans-serif" font-size="9" fill="#4a5c72" x="50" y="122" text-anchor="middle">15 rules</text>
+          <line x1="90" y1="110" x2="118" y2="110" stroke="#22d3ee" stroke-width="0.8" marker-end="url(#arr)"/>
+          <rect x="120" y="82" width="90" height="56" rx="6" fill="#0c1018" stroke="#22d3ee" stroke-width="0.8"/>
+          <text font-family="DM Sans,sans-serif" font-size="10" fill="#22d3ee" x="165" y="106" text-anchor="middle">MITRE Engine</text>
+          <text font-family="DM Sans,sans-serif" font-size="9" fill="#0a7a60" x="165" y="122" text-anchor="middle">Kill chain</text>
+          <line x1="210" y1="110" x2="238" y2="110" stroke="#22d3ee" stroke-width="0.8" marker-end="url(#arr)"/>
+          <rect x="240" y="82" width="90" height="56" rx="6" fill="#0c1018" stroke="#34d399" stroke-width="0.8"/>
+          <text font-family="DM Sans,sans-serif" font-size="10" fill="#34d399" x="285" y="106" text-anchor="middle">Remediation</text>
+          <text font-family="DM Sans,sans-serif" font-size="9" fill="#0a5c38" x="285" y="122" text-anchor="middle">6 → 0 findings</text>
+          <line x1="285" y1="138" x2="285" y2="158" stroke="#22d3ee" stroke-width="0.8" marker-end="url(#arr)"/>
+          <rect x="240" y="160" width="90" height="32" rx="6" fill="#111720" stroke="#1a2235"/>
+          <text font-family="DM Sans,sans-serif" font-size="10" fill="#a8b8cc" x="285" y="180" text-anchor="middle">Slack + PDF</text>
+          <line x1="165" y1="138" x2="165" y2="158" stroke="#22d3ee" stroke-width="0.8" marker-end="url(#arr)"/>
+          <rect x="120" y="160" width="90" height="32" rx="6" fill="#111720" stroke="#1a2235"/>
+          <text font-family="DM Sans,sans-serif" font-size="10" fill="#a8b8cc" x="165" y="180" text-anchor="middle">DynamoDB</text>
+          <rect x="10" y="200" width="380" height="24" rx="4" fill="#0c1018" stroke="#1a2235" stroke-dasharray="3 2"/>
+          <text font-family="DM Sans,sans-serif" font-size="9" fill="#4a5c72" x="200" y="215" text-anchor="middle">Terraform IaC · GitHub Actions CI/CD · KMS · FastAPI (142 tests)</text>
+        </svg>
       </div>
-      <div class="skill-group">
-        <div class="sg-title sg-cyan">Languages & Frameworks</div>
-        <div class="skill-row"><span class="skill-name">Python / FastAPI</span><div class="skill-bar"><div class="bar-cyan" style="width:95%"></div></div></div>
-        <div class="skill-row"><span class="skill-name">Pydantic / asyncio</span><div class="skill-bar"><div class="bar-cyan" style="width:90%"></div></div></div>
-        <div class="skill-row"><span class="skill-name">Node.js / JavaScript</span><div class="skill-bar"><div class="bar-cyan" style="width:82%"></div></div></div>
-        <div class="skill-row"><span class="skill-name">React / TypeScript</span><div class="skill-bar"><div class="bar-cyan" style="width:76%"></div></div></div>
+    </div>
+
+    <!-- ATTACK PATH FEATURED -->
+    <div class="proj-featured reveal">
+      <div class="proj-visual">
+        <svg class="proj-diagram" viewBox="0 0 400 240" role="img" aria-label="Attack path analyzer architecture">
+          <defs>
+            <marker id="arr2" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="5" markerHeight="5" orient="auto">
+              <path d="M2 1L8 5L2 9" fill="none" stroke="#34d399" stroke-width="1.5" stroke-linecap="round"/>
+            </marker>
+          </defs>
+          <rect x="10" y="90" width="80" height="40" rx="6" fill="#111720" stroke="#1a2235"/>
+          <text font-family="DM Sans,sans-serif" font-size="10" fill="#a8b8cc" x="50" y="108" text-anchor="middle">IAM Scanner</text>
+          <text font-family="DM Sans,sans-serif" font-size="9" fill="#4a5c72" x="50" y="122" text-anchor="middle">Policies · Roles</text>
+          <line x1="90" y1="110" x2="118" y2="110" stroke="#34d399" stroke-width="0.8" marker-end="url(#arr2)"/>
+          <rect x="120" y="60" width="100" height="40" rx="6" fill="#0c1018" stroke="#34d399" stroke-width="0.8"/>
+          <text font-family="DM Sans,sans-serif" font-size="10" fill="#34d399" x="170" y="78" text-anchor="middle">SCP Engine</text>
+          <text font-family="DM Sans,sans-serif" font-size="9" fill="#0a5c38" x="170" y="92" text-anchor="middle">OU chain traversal</text>
+          <rect x="120" y="120" width="100" height="40" rx="6" fill="#0c1018" stroke="#34d399" stroke-width="0.8"/>
+          <text font-family="DM Sans,sans-serif" font-size="10" fill="#34d399" x="170" y="138" text-anchor="middle">Condition Eval</text>
+          <text font-family="DM Sans,sans-serif" font-size="9" fill="#0a5c38" x="170" y="152" text-anchor="middle">MFA · SourceIP</text>
+          <line x1="220" y1="80" x2="258" y2="105" stroke="#34d399" stroke-width="0.8" marker-end="url(#arr2)"/>
+          <line x1="220" y1="140" x2="258" y2="115" stroke="#34d399" stroke-width="0.8" marker-end="url(#arr2)"/>
+          <rect x="260" y="80" width="100" height="56" rx="6" fill="#0c1018" stroke="#22d3ee" stroke-width="0.8"/>
+          <text font-family="DM Sans,sans-serif" font-size="10" fill="#22d3ee" x="310" y="100" text-anchor="middle">NetworkX Graph</text>
+          <text font-family="DM Sans,sans-serif" font-size="9" fill="#0a7a60" x="310" y="116" text-anchor="middle">34 paths found</text>
+          <text font-family="DM Sans,sans-serif" font-size="9" fill="#0a7a60" x="310" y="128" text-anchor="middle">95/100 risk</text>
+          <rect x="10" y="200" width="380" height="24" rx="4" fill="#0c1018" stroke="#1a2235" stroke-dasharray="3 2"/>
+          <text font-family="DM Sans,sans-serif" font-size="9" fill="#4a5c72" x="200" y="215" text-anchor="middle">FastAPI REST · D3.js force graph · Docker · GitHub Actions</text>
+        </svg>
       </div>
-      <div class="skill-group">
-        <div class="sg-title sg-purple">IaC & DevSecOps</div>
-        <div class="skill-row"><span class="skill-name">Terraform</span><div class="skill-bar"><div class="bar-purple" style="width:91%"></div></div></div>
-        <div class="skill-row"><span class="skill-name">CloudFormation</span><div class="skill-bar"><div class="bar-purple" style="width:87%"></div></div></div>
-        <div class="skill-row"><span class="skill-name">Docker / GitHub Actions</span><div class="skill-bar"><div class="bar-purple" style="width:86%"></div></div></div>
-        <div class="skill-row"><span class="skill-name">Bandit SAST / pip-audit</span><div class="skill-bar"><div class="bar-purple" style="width:82%"></div></div></div>
-        <div class="skill-row"><span class="skill-name">Prometheus / Logging</span><div class="skill-bar"><div class="bar-purple" style="width:79%"></div></div></div>
+      <div>
+        <div class="proj-eyebrow">Offensive Security</div>
+        <div class="proj-title">AWS Attack Path Analyzer</div>
+        <p class="proj-desc">
+          A Python CLI and FastAPI tool that automatically discovers privilege escalation paths, lateral movement opportunities, cross-account attack chains, and exposed sensitive resources across AWS environments. Built with an SCP-awareness engine that traverses the full AWS Organizations OU chain to eliminate false positives, plus a condition key evaluator that checks IAM policy conditions to classify paths as EXPOSED, CONDITIONAL, or BLOCKED.
+        </p>
+        <div class="proj-proof proof-green">
+          34 exploitable paths found, 16 CRITICAL, overall risk 95/100. Cross-account path detected from management to Log Archive account.
+        </div>
+        <div class="proj-tags">
+          <span class="proj-tag">Python</span>
+          <span class="proj-tag">FastAPI</span>
+          <span class="proj-tag">NetworkX</span>
+          <span class="proj-tag">D3.js</span>
+          <span class="proj-tag">IAM</span>
+          <span class="proj-tag">SCP-aware</span>
+          <span class="proj-tag">Docker</span>
+        </div>
+        <div class="proj-btns">
+          <a class="proj-btn proj-btn-primary" href="https://github.com/GeekyBlessing/aws-attack-path-analyzer" target="_blank" rel="noopener">GitHub</a>
+        </div>
       </div>
-      <div class="skill-group">
-        <div class="sg-title sg-amber">Compliance</div>
-        <div class="skill-row"><span class="skill-name">CIS AWS Foundations v1.5</span><div class="skill-bar"><div class="bar-amber" style="width:92%"></div></div></div>
-        <div class="skill-row"><span class="skill-name">NIST CSF</span><div class="skill-bar"><div class="bar-amber" style="width:90%"></div></div></div>
-        <div class="skill-row"><span class="skill-name">SOC 2 Type II</span><div class="skill-bar"><div class="bar-amber" style="width:87%"></div></div></div>
-        <div class="skill-row"><span class="skill-name">PCI DSS v4.0</span><div class="skill-bar"><div class="bar-amber" style="width:84%"></div></div></div>
+    </div>
+
+    <!-- SMALL CARDS -->
+    <div class="proj-grid reveal">
+      <div class="proj-card">
+        <div class="proj-eyebrow">SOAR</div>
+        <div class="proj-title">Cloud-Native SOAR Platform</div>
+        <p class="proj-desc">
+          8-microservice SOAR normalising alerts from Security Hub, GuardDuty, CrowdStrike Falcon, Splunk ES, and Wiz Cloud. Sliding-window IoC correlation, MITRE ATT&CK auto-mapping, Step Functions response playbooks. Deployed on EKS with Terraform IRSA and Helm.
+        </p>
+        <div class="proj-tags" style="margin-top:16px;">
+          <span class="proj-tag">Python</span>
+          <span class="proj-tag">EKS</span>
+          <span class="proj-tag">Step Functions</span>
+          <span class="proj-tag">Kinesis</span>
+          <span class="proj-tag">Redis</span>
+        </div>
+        <div class="proj-btns" style="margin-top:16px;">
+          <a class="proj-btn proj-btn-ghost" href="https://github.com/GeekyBlessing/soar-platform" target="_blank" rel="noopener">GitHub</a>
+        </div>
       </div>
-      <div class="skill-group">
-        <div class="sg-title sg-green">Data & Streaming</div>
-        <div class="skill-row"><span class="skill-name">DynamoDB</span><div class="skill-bar"><div class="bar-green" style="width:90%"></div></div></div>
-        <div class="skill-row"><span class="skill-name">PostgreSQL / Redis</span><div class="skill-bar"><div class="bar-green" style="width:84%"></div></div></div>
-        <div class="skill-row"><span class="skill-name">Kinesis / SQS</span><div class="skill-bar"><div class="bar-green" style="width:81%"></div></div></div>
-        <div class="skill-row"><span class="skill-name">Neo4j</span><div class="skill-bar"><div class="bar-green" style="width:74%"></div></div></div>
+
+      <div class="proj-card">
+        <div class="proj-eyebrow">Detection</div>
+        <div class="proj-title">GuardDuty Threat Pipeline</div>
+        <p class="proj-desc">
+          Event-driven detection pipeline using GuardDuty, EventBridge, Lambda, CloudTrail, DynamoDB, and SNS. MITRE ATT&CK mapping, dynamic blast radius scoring, severity-tiered auto-remediation. Captured a real Severity 8 UnauthorizedAccess finding during development.
+        </p>
+        <div class="proj-tags" style="margin-top:16px;">
+          <span class="proj-tag">Node.js</span>
+          <span class="proj-tag">Lambda</span>
+          <span class="proj-tag">GuardDuty</span>
+          <span class="proj-tag">EventBridge</span>
+          <span class="proj-tag">Terraform</span>
+        </div>
+        <div class="proj-btns" style="margin-top:16px;">
+          <a class="proj-btn proj-btn-ghost" href="https://github.com/GeekyBlessing/aws-guardduty-alerting-pipeline" target="_blank" rel="noopener">GitHub</a>
+        </div>
       </div>
     </div>
   </div>
@@ -1023,82 +1033,124 @@ footer {
 <!-- EXPERIENCE -->
 <section class="section" id="experience">
   <div class="section-inner">
-    <div class="section-header">
-      <span class="section-num">04</span>
-      <span class="section-title">Experience</span>
-      <div class="section-line"></div>
-    </div>
-    <div class="exp-list">
-      <div class="exp-item">
-        <div class="exp-date">Nov 2024<br>– Apr 2025</div>
+    <div class="section-eyebrow reveal">Experience</div>
+    <div class="section-heading reveal">Where I have worked</div>
+    <div class="timeline reveal">
+
+      <div class="timeline-item">
+        <div class="tl-date">2024 — 2025</div>
         <div>
-          <div class="exp-role">Cybersecurity Instructor & Mentor</div>
-          <div class="exp-org">NIIT</div>
-          <ul class="exp-bullets">
-            <li>Designed and delivered cybersecurity training covering ethical hacking, penetration testing, network security, and AWS security fundamentals.</li>
-            <li>Mentored 50+ students through hands-on labs using Kali Linux, Burp Suite, Metasploit, and Wireshark.</li>
-          </ul>
-          <div class="exp-award">🏆 Outstanding Mentor Award 2025</div>
-        </div>
-      </div>
-      <div class="exp-item">
-        <div class="exp-date">2024<br>– Present</div>
-        <div>
-          <div class="exp-role">Cybersecurity Mentor</div>
-          <div class="exp-org">Independent</div>
-          <ul class="exp-bullets">
-            <li>Mentored 100+ aspiring security professionals through structured learning paths, portfolio reviews, and career development guidance.</li>
-            <li>Designed roadmaps covering networking, Linux, cloud security, ethical hacking, and AWS security fundamentals.</li>
+          <div class="tl-role">DevOps Engineer</div>
+          <div class="tl-org">Bincom.dev</div>
+          <ul class="tl-list">
+            <li>Monitored cloud infrastructure and security events with Splunk, improving operational visibility and reducing mean time to detection.</li>
+            <li>Investigated Linux, Windows, and network issues through log correlation and root-cause analysis.</li>
+            <li>Produced technical documentation, incident reports, and operational runbooks used across engineering teams.</li>
           </ul>
         </div>
       </div>
-      <div class="exp-item">
-        <div class="exp-date">2021 – 2025</div>
+
+      <div class="timeline-item">
+        <div class="tl-date">2024 — 2026</div>
         <div>
-          <div class="exp-role">B.Sc. Biology</div>
-          <div class="exp-org">Olabisi Onabanjo University</div>
-          <ul class="exp-bullets">
-            <li>Self-directed transition into cloud security engineering throughout undergraduate study — building production-grade AWS platforms alongside formal education, proving that what you build matters more than what you studied.</li>
+          <div class="tl-role">Cybersecurity Instructor</div>
+          <div class="tl-org">AFROSHIELDAI</div>
+          <ul class="tl-list">
+            <li>Delivered practical training on AWS, DevOps, cloud security, Linux, and infrastructure automation.</li>
+            <li>Mentored learners through hands-on Terraform, Docker, Kubernetes, and Git workflows.</li>
           </ul>
         </div>
       </div>
+
+      <div class="timeline-item">
+        <div class="tl-date">Jan 2023 — Jun 2023</div>
+        <div>
+          <div class="tl-role">Cloud Security Intern</div>
+          <div class="tl-org">Cyblack</div>
+          <ul class="tl-list">
+            <li>Supported AWS deployments using Terraform, Kubernetes, Docker, and Puppet.</li>
+            <li>Implemented IaC practices that delivered repeatable, consistent cloud environments.</li>
+            <li>Contributed to automation initiatives that reduced manual deployment effort.</li>
+          </ul>
+        </div>
+      </div>
+
+      <div class="timeline-item">
+        <div class="tl-date">Nov 2024 — Apr 2025</div>
+        <div>
+          <div class="tl-role">Cybersecurity Instructor & Mentor</div>
+          <div class="tl-org">NIIT</div>
+          <ul class="tl-list">
+            <li>Trained 50+ students in cybersecurity, AWS fundamentals, networking, and cloud security labs.</li>
+            <li>Designed hands-on lab environments using Kali Linux, Burp Suite, Metasploit, and Wireshark.</li>
+          </ul>
+          <div class="tl-award">🏆 Outstanding Mentor Award 2025</div>
+        </div>
+      </div>
+
+      <div class="timeline-item">
+        <div class="tl-date">2021 — 2025</div>
+        <div>
+          <div class="tl-role">B.Sc. Computer Science</div>
+          <div class="tl-org">Olabisi Onabanjo University</div>
+          <ul class="tl-list">
+            <li>Built production-grade AWS security platforms alongside formal study, validating each against live infrastructure.</li>
+          </ul>
+        </div>
+      </div>
+
     </div>
 
-    <div style="margin-top: 40px;">
-      <div class="section-header" style="margin-bottom:20px;">
-        <span class="section-num" style="font-size:11px;">certifications</span>
-        <div class="section-line"></div>
-      </div>
-      <div class="cert-grid">
+    <!-- CERTS -->
+    <div style="margin-top:56px;">
+      <div class="section-eyebrow reveal" style="margin-bottom:24px;">Certifications</div>
+      <div class="cert-grid reveal">
         <div class="cert-card">
-          <div class="cert-dot-wrap"><div class="cert-dot dot-progress"></div></div>
+          <div class="cert-icon">☁️</div>
           <div>
-            <div class="cert-name">AWS Certified Security – Specialty</div>
+            <div class="cert-name">AWS Cloud Practitioner</div>
             <div class="cert-issuer">Amazon Web Services</div>
-            <div class="cert-status">in progress</div>
+            <span class="cert-badge badge-progress">In Progress</span>
           </div>
         </div>
         <div class="cert-card">
-          <div class="cert-dot-wrap"><div class="cert-dot dot-progress"></div></div>
+          <div class="cert-icon">🏗️</div>
           <div>
             <div class="cert-name">AWS Solutions Architect – Associate</div>
             <div class="cert-issuer">Amazon Web Services</div>
-            <div class="cert-status">in progress</div>
+            <span class="cert-badge badge-progress">In Progress</span>
           </div>
         </div>
         <div class="cert-card">
-          <div class="cert-dot-wrap"><div class="cert-dot dot-progress"></div></div>
+          <div class="cert-icon">🔒</div>
           <div>
-            <div class="cert-name">AZ-500 Security Engineer Associate</div>
-            <div class="cert-issuer">Microsoft Azure</div>
-            <div class="cert-status">in progress</div>
+            <div class="cert-name">CompTIA Security+</div>
+            <div class="cert-issuer">CompTIA</div>
+            <span class="cert-badge badge-progress">In Progress</span>
           </div>
         </div>
         <div class="cert-card">
-          <div class="cert-dot-wrap"><div class="cert-dot dot-active"></div></div>
+          <div class="cert-icon">🔍</div>
+          <div>
+            <div class="cert-name">CompTIA CySA+</div>
+            <div class="cert-issuer">CompTIA</div>
+            <span class="cert-badge badge-progress">In Progress</span>
+          </div>
+        </div>
+        <div class="cert-card">
+          <div class="cert-icon">🔵</div>
+          <div>
+            <div class="cert-name">BTL1 – Blue Team Level 1</div>
+            <div class="cert-issuer">Security Blue Team</div>
+            <span class="cert-badge badge-progress">In Progress</span>
+          </div>
+        </div>
+        <div class="cert-card">
+          <div class="cert-icon">🏆</div>
           <div>
             <div class="cert-name">Outstanding Mentor Award</div>
             <div class="cert-issuer">NIIT · 2025</div>
+            <span class="cert-badge badge-earned">Awarded</span>
           </div>
         </div>
       </div>
@@ -1106,98 +1158,23 @@ footer {
   </div>
 </section>
 
-<!-- BLOG -->
-<section class="section" id="blog">
+<!-- GITHUB -->
+<section class="section" id="github">
   <div class="section-inner">
-    <div class="section-header">
-      <span class="section-num">05</span>
-      <span class="section-title">Writeups & Insights</span>
-      <div class="section-line"></div>
-    </div>
-    <div class="blog-list">
-      <a class="blog-item" href="#">
-        <div class="blog-date">2025</div>
-        <div class="blog-title">Building CloudSentinel: a CSPM that detected and killed real AWS misconfigurations <span class="blog-chip chip-aws">aws</span></div>
-        <div class="blog-arrow">→</div>
-      </a>
-      <a class="blog-item" href="#">
-        <div class="blog-date">2025</div>
-        <div class="blog-title">19 IAM privilege escalation paths every cloud security engineer should know <span class="blog-chip chip-iam">iam</span></div>
-        <div class="blog-arrow">→</div>
-      </a>
-      <a class="blog-item" href="#">
-        <div class="blog-date">2025</div>
-        <div class="blog-title">Responding to a real GuardDuty Severity-8 finding: detection, enrichment, remediation <span class="blog-chip chip-ir">incident response</span></div>
-        <div class="blog-arrow">→</div>
-      </a>
-      <a class="blog-item" href="#">
-        <div class="blog-date">2025</div>
-        <div class="blog-title">Why your AWS landing zone needs immutable logs from day one <span class="blog-chip chip-arch">architecture</span></div>
-        <div class="blog-arrow">→</div>
-      </a>
-    </div>
-    <p style="margin-top:20px; font-family:'JetBrains Mono',monospace; font-size:12px; color:var(--dim); padding:12px 16px; background:var(--bg2); border:1px dashed var(--border); border-radius:6px; text-align:center;">
-      Blog posts coming — link these to your <span style="color:var(--green)">LinkedIn articles</span>, <span style="color:var(--green)">Hashnode</span>, or <span style="color:var(--green)">Medium</span>
-    </p>
-  </div>
-</section>
-
-
-<!-- TESTIMONIALS -->
-<section class="section" id="testimonials">
-  <div class="section-inner">
-    <div class="section-header">
-      <span class="section-num">06</span>
-      <span class="section-title">What People Say</span>
-      <div class="section-line"></div>
-    </div>
-    <div class="testi-grid">
-
-      <div class="testi-card testi-award">
-        <div class="testi-award-icon">🏆</div>
-        <div class="testi-award-title">Outstanding Mentor Award 2025</div>
-        <div class="testi-award-body">Recognised by NIIT for exceptional contributions to student development, hands-on lab design, and technical mentorship in cybersecurity and AWS security fundamentals.</div>
-        <div class="testi-footer" style="border-top:1px solid var(--border); padding-top:14px; margin-top:auto;">
-          <div class="testi-avatar" style="background:rgba(244,163,0,0.1); border-color:rgba(244,163,0,0.3); color:var(--amber);">NI</div>
-          <div>
-            <div class="testi-name">NIIT Institute</div>
-            <div class="testi-role">Verified · April 2025</div>
-          </div>
-          <div class="testi-source" style="color:var(--amber); border-color:rgba(244,163,0,0.3);">Verified</div>
-        </div>
+    <div class="section-eyebrow reveal">GitHub</div>
+    <div class="section-heading reveal">Activity</div>
+    <p class="section-sub reveal">Live stats from GitHub.</p>
+    <div class="github-grid reveal">
+      <div class="github-card">
+        <img src="https://github-readme-stats.vercel.app/api?username=GeekyBlessing&show_icons=true&theme=github_dark&hide_border=true&bg_color=0c1018&title_color=22d3ee&text_color=a8b8cc&icon_color=34d399&count_private=true" alt="GitHub Stats" loading="lazy">
       </div>
-
-      <div class="testi-card testi-impact">
-        <div class="testi-impact-row">
-          <div class="testi-impact-cell">
-            <div class="testi-impact-n">100+</div>
-            <div class="testi-impact-l">Security professionals mentored</div>
-          </div>
-          <div class="testi-impact-cell">
-            <div class="testi-impact-n">50+</div>
-            <div class="testi-impact-l">Students in hands-on labs</div>
-          </div>
-        </div>
-        <div class="testi-award-body" style="margin-top:16px;">
-          Guided aspiring security engineers through structured learning paths covering networking, Linux, cloud security, ethical hacking, and AWS fundamentals — from complete beginners to job-ready professionals.
-        </div>
-        <div class="testi-footer" style="border-top:1px solid var(--border); padding-top:14px; margin-top:auto;">
-          <div class="testi-avatar" style="background:rgba(0,229,160,0.1); border-color:rgba(0,229,160,0.3); color:var(--green);">OT</div>
-          <div>
-            <div class="testi-name">Independent Mentorship</div>
-            <div class="testi-role">2024 – Present</div>
-          </div>
-          <div class="testi-source">Track record</div>
-        </div>
+      <div class="github-card">
+        <img src="https://github-readme-stats.vercel.app/api/top-langs/?username=GeekyBlessing&layout=compact&theme=github_dark&hide_border=true&bg_color=0c1018&title_color=22d3ee&text_color=a8b8cc&langs_count=8" alt="Top Languages" loading="lazy">
       </div>
-
-      <div class="testi-card testi-cta">
-        <div class="testi-cta-icon">✦</div>
-        <div class="testi-award-title" style="color:var(--cyan);">Worked with me?</div>
-        <div class="testi-award-body">If we've collaborated, built something together, or I've helped you grow in security — a LinkedIn recommendation means a lot and helps others find me.</div>
-        <a class="testi-cta-btn" href="https://linkedin.com/in/toriola-opeyemi" target="_blank" rel="noopener">Leave a recommendation ↗</a>
+      <div class="github-contrib">
+        <div class="github-contrib-label">Contribution activity</div>
+        <img src="https://ghchart.rshah.org/22d3ee/GeekyBlessing" alt="GitHub contribution chart" loading="lazy">
       </div>
-
     </div>
   </div>
 </section>
@@ -1205,100 +1182,112 @@ footer {
 <!-- CONTACT -->
 <section class="section" id="contact">
   <div class="section-inner">
-    <div class="section-header">
-      <span class="section-num">07</span>
-      <span class="section-title">Get in Touch</span>
-      <div class="section-line"></div>
-    </div>
-    <div class="contact-grid">
+    <div class="section-eyebrow reveal">Contact</div>
+    <div class="section-heading reveal">Get in touch</div>
+    <div class="contact-grid reveal">
       <div>
-        <div class="contact-heading">Open to cloud security engineering, detection engineering & collaborations</div>
+        <div class="contact-heading">Open to cloud security and DevOps roles</div>
         <p class="contact-sub">
-          Looking for cloud security engineering and detection engineering roles where I can build
-          security automation, detection pipelines, and CSPM infrastructure at scale.
-          Fully available for remote and global opportunities.
+          Looking for cloud security engineering and detection engineering positions where I can build security automation at scale. Fully available for remote and global opportunities.
         </p>
-        <div class="social-stack">
-          <a class="soc" href="mailto:opeyemitoriola41@gmail.com">
-            <span class="soc-label">email</span>
+        <div class="contact-links">
+          <a class="contact-link" href="mailto:opeyemitoriola41@gmail.com">
+            <span class="contact-link-label">email</span>
             opeyemitoriola41@gmail.com
           </a>
-          <a class="soc" href="https://linkedin.com/in/toriola-opeyemi" target="_blank" rel="noopener">
-            <span class="soc-label">linkedin</span>
+          <a class="contact-link" href="https://linkedin.com/in/toriola-opeyemi" target="_blank" rel="noopener">
+            <span class="contact-link-label">linkedin</span>
             toriola-opeyemi
           </a>
-          <a class="soc" href="https://github.com/GeekyBlessing" target="_blank" rel="noopener">
-            <span class="soc-label">github</span>
+          <a class="contact-link" href="https://github.com/GeekyBlessing" target="_blank" rel="noopener">
+            <span class="contact-link-label">github</span>
             GeekyBlessing
           </a>
-          <a class="soc" href="https://toriolaopeyemi.com" target="_blank" rel="noopener">
-            <span class="soc-label">website</span>
-            toriolaopeyemi.com
+          <a class="contact-link" href="Opeyemi_Toriola_CV.pdf" download>
+            <span class="contact-link-label">resume</span>
+            Download CV (PDF)
           </a>
         </div>
       </div>
       <div>
-        <div class="form-group">
-          <label class="form-label">name_</label>
+        <div class="form-field">
+          <label class="form-label">name</label>
           <input class="form-input" type="text" placeholder="Your name">
         </div>
-        <div class="form-group">
-          <label class="form-label">email_</label>
+        <div class="form-field">
+          <label class="form-label">email</label>
           <input class="form-input" type="email" placeholder="your@email.com">
         </div>
-        <div class="form-group">
-          <label class="form-label">message_</label>
-          <textarea class="form-textarea" placeholder="What's the opportunity?"></textarea>
+        <div class="form-field">
+          <label class="form-label">message</label>
+          <textarea class="form-textarea" placeholder="What is the opportunity?"></textarea>
         </div>
-        <button class="form-btn" onclick="alert('Connect this to Formspree.io — free, takes 5 minutes.')">send_message →</button>
+        <button class="form-submit" onclick="alert('Connect to Formspree.io to make this work — free and takes 5 minutes.')">Send message</button>
       </div>
     </div>
   </div>
 </section>
 
 <footer>
-  <span class="footer-logo">OT/sec</span>
+  <span class="footer-logo">opeyemi.dev</span>
   <div class="footer-links">
-    <a href="mailto:opeyemitoriola41@gmail.com">email</a>
-    <a href="https://github.com/GeekyBlessing" target="_blank" rel="noopener">github</a>
-    <a href="https://linkedin.com/in/toriola-opeyemi" target="_blank" rel="noopener">linkedin</a>
+    <a href="mailto:opeyemitoriola41@gmail.com">Email</a>
+    <a href="https://github.com/GeekyBlessing" target="_blank" rel="noopener">GitHub</a>
+    <a href="https://linkedin.com/in/toriola-opeyemi" target="_blank" rel="noopener">LinkedIn</a>
   </div>
-  <span class="footer-copy">Opeyemi Toriola © 2025</span>
+  <span class="footer-copy">Opeyemi Toriola &copy; 2025</span>
 </footer>
 
-
 <script>
-(function(){
+// Scroll reveal
+const revealEls = document.querySelectorAll('.reveal');
+const obs = new IntersectionObserver((entries) => {
+  entries.forEach(e => {
+    if (e.isIntersecting) { e.target.classList.add('visible'); obs.unobserve(e.target); }
+  });
+}, { threshold: 0.08, rootMargin: '0px 0px -32px 0px' });
+revealEls.forEach(el => obs.observe(el));
+
+// Skill accordion
+function toggleCat(header) {
+  const cat = header.closest('.skill-cat');
+  cat.classList.toggle('open');
+}
+
+// Nav scroll tint
+window.addEventListener('scroll', () => {
+  document.querySelector('nav').style.background =
+    window.scrollY > 40 ? 'rgba(6,9,16,0.97)' : 'rgba(6,9,16,0.8)';
+});
+
+// Typing animation
+(function() {
   const lines = [
-    "I simulate attacker techniques",
-    "to strengthen cloud defenses",
-    "and automate security operations."
+    'Cloud Security Engineer',
+    'DevOps Engineer',
+    'AWS Security Specialist',
+    'Detection Engineer'
   ];
-  const el = document.getElementById('typed-line');
-  if (!el) return;
-  let li = 0, ci = 0, full = lines[0], deleting = false, pause = 0;
+  const role = document.querySelector('.hero-role');
+  if (!role) return;
+  let li = 0, ci = 0, del = false, pause = 0;
+  const base = ' \u00b7 ';
   function tick() {
     if (pause > 0) { pause--; setTimeout(tick, 80); return; }
-    if (!deleting) {
-      el.textContent = full.slice(0, ++ci);
-      if (ci === full.length) {
-        if (li === lines.length - 1) return; // done — leave last line
-        deleting = true; pause = 18;
-      }
+    const full = lines[li];
+    if (!del) {
+      ci++;
+      role.textContent = full.slice(0, ci) + base + 'DevOps' + base + 'AWS';
+      if (ci === full.length) { del = true; pause = 24; }
     } else {
-      el.textContent = full.slice(0, --ci);
-      if (ci === 0) {
-        deleting = false;
-        li = (li + 1) % lines.length;
-        full = lines[li];
-        pause = 6;
-      }
+      ci--;
+      role.textContent = full.slice(0, ci) + base + 'DevOps' + base + 'AWS';
+      if (ci === 0) { del = false; li = (li + 1) % lines.length; pause = 8; }
     }
-    setTimeout(tick, deleting ? 32 : 58);
+    setTimeout(tick, del ? 28 : 54);
   }
-  setTimeout(tick, 800);
+  setTimeout(tick, 1200);
 })();
 </script>
-
 </body>
 </html>
